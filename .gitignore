@@ -1,0 +1,6 @@
+node_modules/
+.env
+app/data/
+*.zip
+# Lærerens sluttprøver ligger bare i hver enkelts egen kopi
+app/server/tasks/sluttprover.js

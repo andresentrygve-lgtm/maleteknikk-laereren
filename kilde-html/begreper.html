@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><title>Begreper – 1 A4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"DejaVu Sans Condensed","DejaVu Sans",sans-serif;font-size:7.05pt;line-height:1.27;color:#1c2230}
+h1{font-size:11pt;margin:0 0 1.2mm;display:flex;justify-content:space-between;align-items:baseline}
+h1 span{font-size:6.8pt;font-weight:normal;color:#555}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:1.6mm;height:189mm}
+.c{border:0.3mm solid #9aa;border-radius:1.5mm;padding:1.3mm 1.6mm;display:grid;grid-template-columns:35mm 1fr;grid-template-rows:auto 1fr;column-gap:1.8mm;overflow:hidden}
+.c.w{grid-template-columns:1fr}
+.c h2{grid-column:1/-1;font-size:9pt;margin:0 0 1mm;color:#0e6f68}
+.c svg{width:35mm;height:auto;align-self:start}
+.c p{margin:0 0 0.7mm}
+b.k{color:#0e6f68}
+.ex{background:#eef3f8;border-radius:1mm;padding:0.6mm 1.2mm;margin-top:0.8mm}
+.f{font-size:7.8pt;text-align:center;margin:0.5mm 0 1mm;font-family:"DejaVu Serif",serif}
+.fr{display:inline-block;vertical-align:middle;text-align:center}
+.fr span{display:block}.fr span:first-child{border-bottom:0.25mm solid #1c2230}
+table{border-collapse:collapse;width:100%;font-size:6.8pt}
+td{border-bottom:0.2mm solid #ccd;padding:0.2mm 0.8mm;vertical-align:top}
+td:first-child{font-weight:bold;white-space:nowrap;color:#0e6f68}
+svg text{font-family:"DejaVu Sans Condensed",sans-serif}
+</style></head><body>
+<h1>Måleteknikk – begreper til prøven <span>Range/Span/Zero etter lærerens bruk · svar utfyllende på prøven</span></h1>
+<div class="grid">
+
+<div class="c w"><h2>Formelen for utgangssignal – hvert ledd</h2>
+<div class="f">Utgang = <span class="fr"><span>Signalomfang</span><span>Måleomfang</span></span> · (Målt − Målenullpkt.) + Signalnullpkt.</div>
+<table>
+<tr><td>Utgangssignal</td><td>Signalet ut fra måleomformeren, f.eks. mA.</td></tr>
+<tr><td>Signalomfang</td><td>Størrelsen på utgangssignalet: 20 − 4 = 16 mA.</td></tr>
+<tr><td>Måleomfang</td><td>Størrelsen på måleområdet: øvre − nedre målegrense (Span − Zero).</td></tr>
+<tr><td>Signalomfang/Måleomfang</td><td>Forsterkningen (stigningstallet): mA per måleenhet.</td></tr>
+<tr><td>Målt verdi</td><td>Prosessverdien som måles nå (trykk, nivå, temp.).</td></tr>
+<tr><td>Målenullpunkt</td><td>Nedre målegrense (Zero), gir 4 mA.</td></tr>
+<tr><td>Målt verdi − nullpunkt</td><td>Hvor langt over nullpunktet målingen er.</td></tr>
+<tr><td>Signalnullpunkt</td><td>Utgangen ved nullpunktet: 4 mA («levende null»).</td></tr>
+</table>
+<div class="ex"><b>Eks.:</b> 15–35 bar, 28 bar: 16/20 · (28 − 15) + 4 = <b>14,4 mA</b></div>
+</div>
+
+<div class="c"><h2>Range, Span og Zero</h2>
+<svg viewBox="0 0 200 215"><line x1="40" y1="200" x2="40" y2="15" stroke="#333" stroke-width="2.5"/><polygon points="40,10 35,20 45,20" fill="#333"/><text x="34" y="203" text-anchor="end" font-size="13">0</text><text x="34" y="33" text-anchor="end" font-size="13">50</text><text x="34" y="137" text-anchor="end" font-size="13">15</text><text x="34" y="80" text-anchor="end" font-size="13">35</text><line x1="40" y1="30" x2="195" y2="30" stroke="#888" stroke-dasharray="4 3"/><rect x="42" y="76" width="150" height="57" fill="#e3f1ef" stroke="#0e6f68" stroke-width="2"/><text x="190" y="72" text-anchor="end" font-size="12" font-weight="bold">Span = 35 bar</text><text x="190" y="148" text-anchor="end" font-size="12" font-weight="bold">Zero = 15 bar</text><text x="120" y="102" text-anchor="middle" font-size="12" fill="#0e6f68" font-weight="bold">måleomfang</text><text x="120" y="117" text-anchor="middle" font-size="12" fill="#0e6f68">20 bar</text><line x1="60" y1="32" x2="60" y2="198" stroke="#a8520a" stroke-width="2.5"/><text x="66" y="185" font-size="12" fill="#a8520a" font-weight="bold">Range 0–50</text></svg>
+<div><p><b class="k">Range:</b> Største måleomfang instrumentet <i>kan</i> stilles inn på (0–50 bar). Står på typeskiltet.</p>
+<p><b class="k">Span:</b> Øvre målegrense – verdien som gir <b>20 mA</b> (35 bar).</p>
+<p><b class="k">Zero:</b> Nedre målegrense / kalibrert nullpunkt – verdien som gir <b>4 mA</b> (15 bar).</p>
+<p><b class="k">Måleområde:</b> Fra–til (15–35 bar). <b class="k">Måleomfang:</b> Span − Zero = 20 bar.</p>
+<p style="color:#666">Obs: i mange engelske datablad betyr «span» måleomfanget (20 bar).</p></div></div>
+
+<div class="c"><h2>Oppløsning (oppløsningsevne)</h2>
+<svg viewBox="0 0 200 150"><rect x="10" y="40" width="180" height="50" fill="#f5d76e" stroke="#333" stroke-width="2"/><g stroke="#333" stroke-width="2"><line x1="20" y1="40" x2="20" y2="80"/><line x1="100" y1="40" x2="100" y2="80"/><line x1="180" y1="40" x2="180" y2="80"/><line x1="36" y1="40" x2="36" y2="58"/><line x1="52" y1="40" x2="52" y2="58"/><line x1="68" y1="40" x2="68" y2="58"/><line x1="84" y1="40" x2="84" y2="58"/><line x1="116" y1="40" x2="116" y2="58"/><line x1="132" y1="40" x2="132" y2="58"/><line x1="148" y1="40" x2="148" y2="58"/><line x1="164" y1="40" x2="164" y2="58"/></g><text x="20" y="35" text-anchor="middle" font-size="13">8</text><text x="100" y="35" text-anchor="middle" font-size="13">9</text><text x="180" y="35" text-anchor="middle" font-size="13">10</text><path d="M116 100V112M132 100V112M116 106H132" stroke="#a8520a" stroke-width="2.5"/><text x="124" y="130" text-anchor="middle" font-size="13" fill="#a8520a" font-weight="bold">1 mm</text><text x="100" y="148" text-anchor="middle" font-size="12">minste skritt som vises</text></svg>
+<div><p><b class="k">Oppløsning</b> er den <b>minste endringen</b> i måleverdien som instrumentet kan registrere eller vise.</p>
+<p>Tommestokk: 1 mm. Digitalt display med én desimal: 0,1. A/D-omformer på 12 bit deler måleomfanget i 4096 trinn.</p>
+<p><b class="k">Viktig:</b> Høy oppløsning ≠ høy nøyaktighet. Et instrument kan vise mange desimaler og likevel vise feil.</p>
+<div class="ex"><b>Eks.:</b> 0–10 bar, 12 bit: 10/4096 ≈ 0,0024 bar per trinn.</div></div></div>
+
+<div class="c"><h2>Absolutt-, over-, under- og differansetrykk</h2>
+<svg viewBox="0 0 200 215"><line x1="5" y1="195" x2="195" y2="195" stroke="#333" stroke-width="3"/><text x="195" y="210" text-anchor="end" font-size="11">absolutt vakuum (0 bara)</text><line x1="5" y1="125" x2="195" y2="125" stroke="#333" stroke-width="2" stroke-dasharray="7 4"/><text x="195" y="140" text-anchor="end" font-size="11" font-weight="bold">atmosfære ≈ 1,013 bar</text><line x1="25" y1="195" x2="25" y2="28" stroke="#0e6f68" stroke-width="3"/><polygon points="25,22 19,33 31,33" fill="#0e6f68"/><text x="31" y="40" font-size="11" fill="#0e6f68" font-weight="bold">abs.</text><line x1="75" y1="125" x2="75" y2="48" stroke="#a8520a" stroke-width="3"/><polygon points="75,42 69,53 81,53" fill="#a8520a"/><text x="81" y="60" font-size="11" fill="#a8520a" font-weight="bold">over</text><line x1="115" y1="125" x2="115" y2="172" stroke="#333" stroke-width="3"/><polygon points="115,178 109,167 121,167" fill="#333"/><text x="121" y="168" font-size="11" font-weight="bold">under</text><line x1="170" y1="40" x2="170" y2="90" stroke="#333" stroke-width="2.5"/><line x1="160" y1="40" x2="180" y2="40" stroke="#333" stroke-width="2"/><line x1="160" y1="90" x2="180" y2="90" stroke="#333" stroke-width="2"/><text x="158" y="68" text-anchor="end" font-size="12" font-weight="bold">Δp</text><text x="183" y="38" font-size="10">p₁</text><text x="183" y="96" font-size="10">p₂</text></svg>
+<div><p><b class="k">Absolutt (bara):</b> Målt fra absolutt vakuum (0 Pa). Brukes der atmosfæretrykket ikke må påvirke.</p>
+<p><b class="k">Overtrykk (baro/barg):</b> Trykk <b>over</b> atmosfæretrykket. Det vanlige manometre viser. p<sub>abs</sub> = p<sub>over</sub> + p<sub>atm</sub>.</p>
+<p><b class="k">Undertrykk:</b> Trykk <b>under</b> atmosfæretrykket (delvis vakuum), f.eks. sug i pumpe.</p>
+<p><b class="k">Differansetrykk:</b> Forskjellen mellom to trykk, Δp = p₁ − p₂. Måles med d/p-celle (nivå, strømning, filter).</p>
+<div class="ex"><b>Eks.:</b> 3 baro = 3 + 1,013 ≈ 4,0 bara.</div></div></div>
+
+<div class="c"><h2>Reynolds tall</h2>
+<svg viewBox="0 0 200 175"><text x="100" y="22" text-anchor="middle" font-size="12" font-weight="bold">laminær</text><line x1="10" y1="30" x2="190" y2="30" stroke="#333" stroke-width="3"/><line x1="10" y1="80" x2="190" y2="80" stroke="#333" stroke-width="3"/><path d="M30 33Q110 55 30 77" fill="none" stroke="#0e6f68" stroke-width="2.5"/><g stroke="#3c7fb5" stroke-width="1.5"><line x1="60" y1="42" x2="170" y2="42"/><line x1="60" y1="55" x2="185" y2="55"/><line x1="60" y1="68" x2="170" y2="68"/></g><text x="100" y="105" text-anchor="middle" font-size="12" font-weight="bold">turbulent</text><line x1="10" y1="113" x2="190" y2="113" stroke="#333" stroke-width="3"/><line x1="10" y1="163" x2="190" y2="163" stroke="#333" stroke-width="3"/><path d="M30 116C75 120 75 125 75 138S75 156 30 160" fill="none" stroke="#0e6f68" stroke-width="2.5"/><path d="M95 138c10 -18 25 10 35 -5s20 15 30 0s15 -15 25 5M95 128c10 -10 20 12 30 0s20 -8 30 4" fill="none" stroke="#3c7fb5" stroke-width="1.5"/></svg>
+<div><p>Et dimensjonsløst tall som forteller om strømningen i et rør er <b>laminær</b> (lagvis, rolig) eller <b>turbulent</b> (virvler).</p>
+<div class="f">Re = <span class="fr"><span>ρ · v · D</span><span>μ</span></span></div>
+<p>ρ = tetthet (kg/m³), v = hastighet (m/s), D = rørdiameter (m), μ = dynamisk viskositet (Pa·s).</p>
+<p><b class="k">Re &lt; 2000:</b> laminær · <b class="k">2000–4000:</b> overgang · <b class="k">Re &gt; 4000:</b> turbulent.</p>
+<p>Viktig fordi mange strømningsmålere (måleskive, vortex, turbin) krever turbulent strømning.</p>
+<div class="ex"><b>Eks.:</b> Vann, v = 2 m/s, D = 0,1 m: 1000·2·0,1/0,001 = 200 000 → turbulent.</div></div></div>
+
+<div class="c"><h2>HART-protokoll</h2>
+<svg viewBox="0 0 200 170"><line x1="15" y1="150" x2="195" y2="150" stroke="#333" stroke-width="2"/><line x1="15" y1="150" x2="15" y2="15" stroke="#333" stroke-width="2"/><text x="10" y="125" text-anchor="end" font-size="10">4</text><text x="10" y="35" text-anchor="end" font-size="10">20</text><text x="20" y="12" font-size="10">mA</text><path d="M15 120H45L75 80H190" fill="none" stroke="#0e6f68" stroke-width="2" stroke-dasharray="4 3"/><path d="M15 120q4 -8 8 0t8 0t8 0t8 0 M47 117 L75 80 M75 80q7 -9 14 0t14 0q4 -8 8 0t8 0t8 0t8 0q7 -9 14 0t14 0t14 0t14 0" fill="none" stroke="#a8520a" stroke-width="2"/><text x="100" y="168" text-anchor="middle" font-size="11">digitalt signal lagt oppå 4–20 mA</text><text x="120" y="62" font-size="11" fill="#a8520a">2200 Hz = 0</text><text x="120" y="110" font-size="11" fill="#a8520a">1200 Hz = 1</text></svg>
+<div><p><b>H</b>ighway <b>A</b>ddressable <b>R</b>emote <b>T</b>ransducer. Utviklet av Rosemount på midten av 80-tallet.</p>
+<p><b class="k">Virkemåte:</b> Et digitalt signal legges <b>oppå</b> det analoge 4–20 mA-signalet med signalmodulering (FSK): 1200 Hz = 1 og 2200 Hz = 0. Middelverdien er null, så det analoge signalet påvirkes ikke.</p>
+<p><b class="k">Bruk:</b> Lese og stille instrumentet (range, enhet, demping), diagnose og ekstra måleverdier via HART-kommunikator eller styresystem – på samme to ledere.</p></div></div>
+
+<div class="c"><h2>Dødtid</h2>
+<svg viewBox="0 0 200 160"><line x1="15" y1="140" x2="195" y2="140" stroke="#333" stroke-width="2"/><line x1="15" y1="140" x2="15" y2="12" stroke="#333" stroke-width="2"/><path d="M15 120H50V40H190" fill="none" stroke="#0e6f68" stroke-width="2.5"/><path d="M15 120H95C120 60 150 45 190 42" fill="none" stroke="#a8520a" stroke-width="2.5"/><line x1="50" y1="128" x2="95" y2="128" stroke="#333" stroke-width="2"/><line x1="50" y1="122" x2="50" y2="134" stroke="#333" stroke-width="2"/><line x1="95" y1="122" x2="95" y2="134" stroke="#333" stroke-width="2"/><text x="72" y="155" text-anchor="middle" font-size="12" font-weight="bold">dødtid</text><text x="150" y="33" font-size="11" fill="#0e6f68">prosess</text><text x="140" y="80" font-size="11" fill="#a8520a">måling</text><text x="190" y="155" text-anchor="end" font-size="10">tid</text></svg>
+<div><p><b class="k">Dødtid</b> er tiden fra en endring skjer i prosessen til målingen (eller prosessen) <b>begynner</b> å reagere. I dødtiden skjer det ingenting på målingen.</p>
+<p><b class="k">Årsaker:</b> Transport (væsken må flyttes fra der endringen skjer til føleren), lang avstand i rør, beskyttelsesrør, prøvetaking.</p>
+<p><b class="k">Forskjell:</b> Termisk treghet / tidskonstant er hvor <i>fort</i> målingen stiger etter at den har begynt (63 % = τ).</p>
+<p>Dødtid gjør regulering vanskelig – plasser føleren nær stedet endringen skjer.</p></div></div>
+
+<div class="c"><h2>Hysterese</h2>
+<svg viewBox="0 0 200 170"><line x1="20" y1="150" x2="195" y2="150" stroke="#333" stroke-width="2"/><line x1="20" y1="150" x2="20" y2="10" stroke="#333" stroke-width="2"/><path d="M25 145C80 135 130 85 185 20" fill="none" stroke="#0e6f68" stroke-width="2.5"/><path d="M25 145C60 95 115 40 185 20" fill="none" stroke="#a8520a" stroke-width="2.5"/><line x1="100" y1="58" x2="100" y2="105" stroke="#333" stroke-width="2"/><text x="106" y="86" font-size="11" font-weight="bold">hysteresefeil</text><text x="130" y="122" font-size="11" fill="#0e6f68">stigende</text><text x="40" y="70" font-size="11" fill="#a8520a">fallende</text><text x="190" y="165" text-anchor="end" font-size="10">inngang</text></svg>
+<div><p><b class="k">Hysterese</b> er at instrumentet viser <b>forskjellig verdi for samme inngang</b>, avhengig av om inngangen <b>stiger</b> eller <b>faller</b>.</p>
+<p><b class="k">Årsak:</b> Friksjon, slakk og elastisitet i mekaniske deler (membran, belg, ledd).</p>
+<p><b class="k">Hysteresefeilen</b> er den største forskjellen mellom stigende og fallende kurve, oppgitt i % av måleomfanget.</p>
+<p>Derfor kalibreres instrumenter på både stigende og fallende verdi (0–25–50–75–100 % og tilbake).</p></div></div>
+
+<div class="c"><h2>Sporbarhet</h2>
+<svg viewBox="0 0 200 190"><g font-size="11" text-anchor="middle"><rect x="22" y="5" width="156" height="26" rx="5" fill="#e3f1ef" stroke="#0e6f68" stroke-width="2"/><text x="100" y="22" font-weight="bold">internasjonal standard</text><rect x="22" y="48" width="156" height="26" rx="5" fill="#fff" stroke="#333" stroke-width="2"/><text x="100" y="65">Justervesenet (nasjonal)</text><rect x="22" y="91" width="156" height="26" rx="5" fill="#fff" stroke="#333" stroke-width="2"/><text x="100" y="108">akkreditert lab</text><rect x="22" y="134" width="156" height="26" rx="5" fill="#fff" stroke="#333" stroke-width="2"/><text x="100" y="151">referanseinstrument</text><rect x="22" y="166" width="156" height="22" rx="5" fill="#fde3d6" stroke="#d9622b" stroke-width="2"/><text x="100" y="181" font-weight="bold">ditt instrument</text></g><g stroke="#333" stroke-width="2"><line x1="100" y1="31" x2="100" y2="48"/><line x1="100" y1="74" x2="100" y2="91"/><line x1="100" y1="117" x2="100" y2="134"/><line x1="100" y1="160" x2="100" y2="166"/></g></svg>
+<div><p><b class="k">Sporbarhet</b> betyr at et måleresultat kan knyttes til en nasjonal eller internasjonal standard gjennom en <b>ubrutt kjede av kalibreringer</b>, der hvert ledd har kjent usikkerhet.</p>
+<p>Ditt instrument kalibreres mot et referanseinstrument som er ca. <b>10 ganger mer nøyaktig</b>. Det er igjen kalibrert mot noe enda bedre – helt opp til Justervesenet.</p>
+<p>Dokumenteres med <b>kalibreringsbevis</b> (sertifikat). Uten sporbarhet vet vi ikke om referansen selv måler riktig.</p></div></div>
+
+</div></body></html>

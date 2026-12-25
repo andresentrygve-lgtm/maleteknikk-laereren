@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><title>Nivåmåling – 1 A4</title>
+<style>
+@page{size:A4 landscape;margin:6mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DejaVu Sans Condensed","DejaVu Sans",sans-serif;font-size:7.7pt;line-height:1.3;color:#1c2230}
+h1{font-size:11pt;margin:0 0 1.2mm;display:flex;justify-content:space-between;align-items:baseline}
+h1 span{font-size:6.8pt;font-weight:normal;color:#555}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1.6mm;height:189mm}
+.c{border:0.3mm solid #9aa;border-radius:1.5mm;padding:1.3mm 1.6mm;display:grid;grid-template-columns:35mm 1fr;grid-template-rows:auto 1fr;column-gap:1.8mm;overflow:hidden}
+.c h2{grid-column:1/3;font-size:9pt;margin:0 0 1mm;color:#0e6f68}
+.c svg{width:35mm;height:auto;align-self:start}
+.c p{margin:0 0 0.55mm}
+b.k{color:#0e6f68}
+.pl{color:#2c6e2f}.mi{color:#a3271f}
+svg text{font-family:"DejaVu Sans Condensed",sans-serif}
+</style></head><body>
+<h1>Nivåmåling – målemetoder <span>V = virkemåte · M = slik måles nivået · K = komponenter · P = plassering · + fordeler · − ulemper</span></h1>
+<div class="grid">
+
+<div class="c"><h2>1. Hydrostatisk</h2>
+<svg viewBox="0 0 200 200"><path d="M20 20V170H130V20" fill="none" stroke="#333" stroke-width="3"/><rect x="21.5" y="70" width="107" height="98.5" fill="#cfe6f5"/><line x1="21" y1="70" x2="129" y2="70" stroke="#3c7fb5" stroke-width="3"/><line x1="130" y1="150" x2="148" y2="150" stroke="#333" stroke-width="3"/><rect x="148" y="134" width="40" height="32" rx="5" fill="#fde3d6" stroke="#d9622b" stroke-width="3"/><text x="168" y="156" text-anchor="middle" font-size="18" font-weight="bold">PT</text><line x1="8" y1="72" x2="8" y2="148" stroke="#a8520a" stroke-width="2.5"/><text x="12" y="115" font-size="20" font-weight="bold" fill="#a8520a">h</text><line x1="5" y1="150" x2="130" y2="150" stroke="#777" stroke-dasharray="5 4"/><text x="75" y="120" text-anchor="middle" font-size="20">ρ</text><text x="100" y="192" text-anchor="middle" font-size="19" font-weight="bold">p = ρgh</text></svg>
+<div><p><b class="k">V:</b> Membran i transmitteren bøyes av væsketrykket → 4–20 mA.</p>
+<p><b class="k">M:</b> p = ρgh → h = p/ρg. Lukket tank: d/p-celle, HP i bunn, LP i topp: h = (pₕ − pₗ)/ρg.</p>
+<p><b class="k">K:</b> PT eller d/p-celle, manifold, impulsrør, ev. remote seal.</p>
+<p><b class="k">P:</b> Bunnen av tanken, på siden. LP-rør til toppen.</p>
+<p class="pl">+ Enkel, billig, åpen og lukket tank.</p><p class="mi">− Avhengig av tetthet, kontakt med medium, kondens i LP-rør.</p></div></div>
+
+<div class="c"><h2>2. Boblerør (indirekte hydrostatisk)</h2>
+<svg viewBox="0 0 200 200"><path d="M15 40V180H125V40" fill="none" stroke="#333" stroke-width="3"/><rect x="16.5" y="85" width="107" height="93.5" fill="#cfe6f5"/><line x1="16" y1="85" x2="124" y2="85" stroke="#3c7fb5" stroke-width="3"/><line x1="90" y1="25" x2="90" y2="168" stroke="#333" stroke-width="4"/><circle cx="86" cy="160" r="5" fill="#fff" stroke="#3c7fb5" stroke-width="2"/><circle cx="95" cy="142" r="4" fill="#fff" stroke="#3c7fb5" stroke-width="2"/><circle cx="87" cy="122" r="4" fill="#fff" stroke="#3c7fb5" stroke-width="2"/><circle cx="94" cy="102" r="3" fill="#fff" stroke="#3c7fb5" stroke-width="2"/><path d="M90 25H130M150 25H190" stroke="#333" stroke-width="2.5"/><circle cx="140" cy="25" r="13" fill="#fde3d6" stroke="#d9622b" stroke-width="3"/><text x="140" y="31" text-anchor="middle" font-size="13" font-weight="bold">PT</text><text x="192" y="16" text-anchor="end" font-size="15">luft</text><line x1="5" y1="87" x2="5" y2="166" stroke="#a8520a" stroke-width="2.5"/><text x="9" y="132" font-size="20" font-weight="bold" fill="#a8520a">h</text></svg>
+<div><p><b class="k">V:</b> PT måler lufttrykket i et rør, aldri i kontakt med væsken.</p>
+<p><b class="k">M:</b> Luft presses ut nederst som bobler. Lufttrykket = ρgh ved rørenden → h = p/ρg.</p>
+<p><b class="k">K:</b> Boblerør, instrumentluft, regulator, rotameter, PT.</p>
+<p><b class="k">P:</b> Rør fra toppen ned til bunnen (= nullpunkt). PT utenfor tanken.</p>
+<p class="pl">+ Ingen kontakt med mediet, bra for slam og aggressive væsker, billig.</p><p class="mi">− Bruker luft hele tiden, avhengig av tetthet, røret kan tettes.</p></div></div>
+
+<div class="c"><h2>3. Ultralyd</h2>
+<svg viewBox="0 0 200 200"><path d="M20 30V180H150V30H20" fill="none" stroke="#333" stroke-width="3"/><rect x="21.5" y="115" width="127" height="63.5" fill="#cfe6f5"/><line x1="21" y1="115" x2="149" y2="115" stroke="#3c7fb5" stroke-width="3"/><rect x="70" y="10" width="30" height="20" rx="4" fill="#fde3d6" stroke="#d9622b" stroke-width="3"/><text x="85" y="25" text-anchor="middle" font-size="12" font-weight="bold">LT</text><path d="M75 42Q85 48 95 42M68 56Q85 66 102 56M61 70Q85 84 109 70" fill="none" stroke="#d9622b" stroke-width="2.5"/><line x1="85" y1="82" x2="85" y2="112" stroke="#a8520a" stroke-width="2" stroke-dasharray="4 3"/><text x="90" y="102" font-size="16" font-weight="bold" fill="#a8520a">hₛ</text><line x1="168" y1="32" x2="168" y2="178" stroke="#333" stroke-width="2"/><text x="172" y="110" font-size="13">avst.</text><line x1="8" y1="117" x2="8" y2="178" stroke="#a8520a" stroke-width="2.5"/><text x="11" y="152" font-size="18" font-weight="bold" fill="#a8520a">h</text><text x="100" y="197" text-anchor="middle" font-size="15" font-weight="bold">hₛ = v·t/2</text></svg>
+<div><p><b class="k">V:</b> Sender lydpuls, timer stopper når ekkoet kommer tilbake.</p>
+<p><b class="k">M:</b> hₛ = v·t/2 (tur–retur). h = avstand utløp–sensor − hₛ. v ≈ 343 m/s, temperaturkorrigeres.</p>
+<p><b class="k">K:</b> Ultralydsensor med innebygd måleomformer og temp.føler.</p>
+<p><b class="k">P:</b> Toppen av tanken, unna vegger, innløp og omrører.</p>
+<p class="pl">+ Berøringsfri, billig, uavhengig av tetthet, lite vedlikehold.</p><p class="mi">− Påvirkes av damp, skum, støv, temp.; dødsone; virker ikke i vakuum.</p></div></div>
+
+<div class="c"><h2>4. Radar</h2>
+<svg viewBox="0 0 200 200"><rect x="15" y="30" width="80" height="150" rx="8" fill="none" stroke="#333" stroke-width="3"/><rect x="16.5" y="110" width="77" height="68" fill="#cfe6f5"/><line x1="16" y1="110" x2="94" y2="110" stroke="#3c7fb5" stroke-width="3"/><path d="M48 18H62V30H48Z M46 30L40 44H70L64 30" fill="#fde3d6" stroke="#d9622b" stroke-width="2.5"/><path d="M42 48L28 106M68 48L82 106" stroke="#d9622b" stroke-width="2" stroke-dasharray="5 4"/><text x="55" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#a8520a">a</text><rect x="110" y="30" width="80" height="150" rx="8" fill="none" stroke="#333" stroke-width="3"/><rect x="111.5" y="110" width="77" height="68" fill="#cfe6f5"/><line x1="111" y1="110" x2="189" y2="110" stroke="#3c7fb5" stroke-width="3"/><rect x="141" y="16" width="18" height="14" fill="#fde3d6" stroke="#d9622b" stroke-width="2.5"/><line x1="150" y1="30" x2="150" y2="172" stroke="#d9622b" stroke-width="4"/><circle cx="150" cy="110" r="7" fill="none" stroke="#a8520a" stroke-width="2.5"/><text x="55" y="196" text-anchor="middle" font-size="14">fri</text><text x="150" y="196" text-anchor="middle" font-size="14">guided</text></svg>
+<div><p><b class="k">V:</b> Sender mikrobølger, måler tiden til ekkoet fra overflaten.</p>
+<p><b class="k">M:</b> a = c·t/2, h = H − a (c = 3·10⁸ m/s). Guided: pulsen følger stav/wire ned i mediet.</p>
+<p><b class="k">K:</b> Radartransmitter med horn- eller stavantenne, 4–20 mA/HART.</p>
+<p><b class="k">P:</b> Toppen av tanken, rettet ned. Også over åpne renner.</p>
+<p class="pl">+ Berøringsfri, nøyaktig, tåler trykk, temp., damp og vakuum.</p><p class="mi">− Dyrere, svakt ekko ved lav ε og skum (guided er bedre der).</p></div></div>
+
+<div class="c"><h2>5. Kapasitiv</h2>
+<svg viewBox="0 0 200 200"><rect x="30" y="35" width="140" height="145" rx="6" fill="none" stroke="#333" stroke-width="5"/><rect x="33" y="105" width="134" height="72" fill="#cfe6f5"/><line x1="33" y1="105" x2="167" y2="105" stroke="#3c7fb5" stroke-width="3"/><rect x="88" y="18" width="24" height="17" rx="3" fill="#fde3d6" stroke="#d9622b" stroke-width="2.5"/><line x1="100" y1="35" x2="100" y2="170" stroke="#d9622b" stroke-width="6"/><line x1="104" y1="145" x2="165" y2="145" stroke="#333" stroke-width="2"/><text x="135" y="140" text-anchor="middle" font-size="16" font-weight="bold">l</text><text x="62" y="75" text-anchor="middle" font-size="13">εr≈1</text><text x="62" y="140" text-anchor="middle" font-size="13">εr høy</text><text x="100" y="197" text-anchor="middle" font-size="16" font-weight="bold">C = ε·A/l</text></svg>
+<div><p><b class="k">V:</b> Målestav og tankvegg er to «plater» i en kondensator: C = ε·A/l.</p>
+<p><b class="k">M:</b> Væske har høyere ε enn luft (vann ≈ 80, luft ≈ 1). Høyere nivå → større C → mer mA.</p>
+<p><b class="k">K:</b> Målestav (ofte isolert), ev. referanserør, måleomformer.</p>
+<p><b class="k">P:</b> Stav fra toppen (kontinuerlig) eller kort stav på siden (grense).</p>
+<p class="pl">+ Ingen bevegelige deler, tåler trykk/temp., også pulver.</p><p class="mi">− Avhengig av ε, belegg gir feil, må kalibreres for mediet.</p></div></div>
+
+<div class="c"><h2>6. Veiing</h2>
+<svg viewBox="0 0 200 200"><rect x="45" y="30" width="110" height="105" rx="10" fill="none" stroke="#333" stroke-width="3"/><rect x="46.5" y="70" width="107" height="58" fill="#cfe6f5"/><line x1="46" y1="70" x2="154" y2="70" stroke="#3c7fb5" stroke-width="3"/><text x="100" y="105" text-anchor="middle" font-size="17">m</text><line x1="60" y1="135" x2="60" y2="158" stroke="#333" stroke-width="4"/><line x1="140" y1="135" x2="140" y2="158" stroke="#333" stroke-width="4"/><rect x="48" y="158" width="24" height="13" fill="#fde3d6" stroke="#d9622b" stroke-width="2.5"/><rect x="128" y="158" width="24" height="13" fill="#fde3d6" stroke="#d9622b" stroke-width="2.5"/><line x1="25" y1="173" x2="175" y2="173" stroke="#333" stroke-width="3"/><path d="M5 45H22q4 -7 8 0t8 0H45" fill="none" stroke="#333" stroke-width="3"/><text x="2" y="36" font-size="12">fleks.</text><text x="100" y="194" text-anchor="middle" font-size="14">veieceller</text></svg>
+<div><p><b class="k">V:</b> Strekklapper i veiecellene endrer resistans (R = ρl/A) når de belastes. Wheatstone-bro.</p>
+<p><b class="k">M:</b> Måler massen direkte (tarert). h = m/(ρ·A).</p>
+<p><b class="k">K:</b> 3–4 veieceller, summeringsboks, veieforsterker, fleksible rørtilkoblinger.</p>
+<p><b class="k">P:</b> Under tankens bein eller i opphenget.</p>
+<p class="pl">+ Uavhengig av tetthet, skum, damp og tankform. Ingen kontakt.</p><p class="mi">− Dyrt, stive rør tar vekt, påvirkes av vind og vibrasjon.</p></div></div>
+
+<div class="c"><h2>7. Flottørbryter (grenseverdi)</h2>
+<svg viewBox="0 0 200 200"><path d="M20 20V180H140V20" fill="none" stroke="#333" stroke-width="3"/><rect x="21.5" y="100" width="117" height="78.5" fill="#cfe6f5"/><line x1="21" y1="100" x2="139" y2="100" stroke="#3c7fb5" stroke-width="3"/><rect x="140" y="45" width="16" height="16" fill="#fde3d6" stroke="#d9622b" stroke-width="2.5"/><line x1="140" y1="53" x2="112" y2="66" stroke="#333" stroke-width="3"/><circle cx="104" cy="70" r="10" fill="#fff" stroke="#d9622b" stroke-width="3"/><rect x="140" y="140" width="16" height="16" fill="#fde3d6" stroke="#d9622b" stroke-width="2.5"/><line x1="140" y1="148" x2="112" y2="135" stroke="#333" stroke-width="3"/><circle cx="104" cy="131" r="10" fill="#fff" stroke="#d9622b" stroke-width="3"/><text x="160" y="58" font-size="14">HØY</text><text x="160" y="153" font-size="14">LAV</text><text x="100" y="197" text-anchor="middle" font-size="14">magnet + reed</text></svg>
+<div><p><b class="k">V:</b> Magnet i flottøren slår om en reed-bryter (eller vippeflottør med mikrobryter).</p>
+<p><b class="k">M:</b> Væsken løfter flottøren ved bryterpunktet → av/på. To brytere = start/stopp pumpe. NC brukes ofte til alarm.</p>
+<p><b class="k">K:</b> Flottør, reed-bryter, kabel, relé eller digital inngang PLS.</p>
+<p><b class="k">P:</b> Tankveggen i høyden for høy- eller lavnivå. Elektrokjeler.</p>
+<p class="pl">+ Enkel, billig, trenger ikke strøm, lett å feilsøke.</p><p class="mi">− Bare av/på, bevegelige deler kan sette seg fast.</p></div></div>
+
+<div class="c"><h2>8. Vibrasjon / stemmegaffel (grenseverdi)</h2>
+<svg viewBox="0 0 200 200"><path d="M15 20V180H120V20" fill="none" stroke="#333" stroke-width="3"/><rect x="16.5" y="100" width="102" height="78.5" fill="#cfe6f5"/><line x1="16" y1="100" x2="119" y2="100" stroke="#3c7fb5" stroke-width="3"/><rect x="120" y="50" width="14" height="18" fill="#fde3d6" stroke="#d9622b" stroke-width="2.5"/><line x1="120" y1="55" x2="92" y2="55" stroke="#d9622b" stroke-width="4"/><line x1="120" y1="63" x2="92" y2="63" stroke="#d9622b" stroke-width="4"/><rect x="120" y="138" width="14" height="18" fill="#fde3d6" stroke="#d9622b" stroke-width="2.5"/><line x1="120" y1="143" x2="92" y2="143" stroke="#d9622b" stroke-width="4"/><line x1="120" y1="151" x2="92" y2="151" stroke="#d9622b" stroke-width="4"/><path d="M140 59q4 -9 8 0t8 0t8 0t8 0t8 0t8 0" fill="none" stroke="#0e6f68" stroke-width="2.5"/><path d="M140 147q8 -6 16 0t16 0t16 0" fill="none" stroke="#0e6f68" stroke-width="2.5"/><text x="168" y="85" text-anchor="middle" font-size="13">luft: fri</text><text x="168" y="174" text-anchor="middle" font-size="13">dekket</text></svg>
+<div><p><b class="k">V:</b> Piezoelement driver gaffelen på egenfrekvensen og måler svingningen.</p>
+<p><b class="k">M:</b> Dekket av mediet → dempet, lavere frekvens → utgangen slår om. Stopper svingningen helt = feilsignal.</p>
+<p><b class="k">K:</b> Vibrasjonsgaffel med elektronikk, relé/PNP/NAMUR-utgang.</p>
+<p><b class="k">P:</b> Tankveggen i grensehøyden, eller i rør (tørrkjøringsvern).</p>
+<p class="pl">+ Robust, ingen kalibrering, tåler skum/bobler, Ex-område.</p><p class="mi">− Bare av/på, klebrige medier kan gi feil.</p></div></div>
+
+<div class="c"><h2>9. Radioaktiv</h2>
+<svg viewBox="0 0 200 200"><rect x="50" y="25" width="100" height="150" rx="8" fill="none" stroke="#333" stroke-width="5"/><rect x="53" y="95" width="94" height="77" fill="#cfe6f5"/><line x1="53" y1="95" x2="147" y2="95" stroke="#3c7fb5" stroke-width="3"/><rect x="18" y="88" width="26" height="26" rx="3" fill="#fbe3a0" stroke="#a8520a" stroke-width="3"/><path d="M44 101L160 35M44 101L160 70M44 101L160 101M44 101L160 135M44 101L160 165" stroke="#a8520a" stroke-width="2" stroke-dasharray="6 4"/><rect x="160" y="28" width="12" height="145" rx="3" fill="#fde3d6" stroke="#d9622b" stroke-width="2.5"/><text x="31" y="132" text-anchor="middle" font-size="12">kilde</text><text x="166" y="192" text-anchor="middle" font-size="12">detektor</text></svg>
+<div><p><b class="k">V:</b> Gammastråling (Cs-137 / Co-60) dempes når den går gjennom mediet. Detektor teller strålingen.</p>
+<p><b class="k">M:</b> Høyere nivå → mer demping → mindre stråling til stavdetektoren → nivå.</p>
+<p><b class="k">K:</b> Strålekilde i blybeholder, punkt- eller stavdetektor, måleomformer.</p>
+<p><b class="k">P:</b> Utenpå tanken, kilde og detektor på hver sin side.</p>
+<p class="pl">+ Helt berøringsfri, måler gjennom veggen, ekstreme prosesser.</p><p class="mi">− Strålevern og strenge regler (DSA), dyrt, kun når annet ikke virker.</p></div></div>
+
+</div></body></html>

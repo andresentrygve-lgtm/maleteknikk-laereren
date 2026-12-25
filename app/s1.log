@@ -1,0 +1,12 @@
+
+  Måleteknikk-læreren kjører!
+
+  På denne PC-en:   http://localhost:3123
+  På iPad/mobil:    http://192.0.2.2:3123   (samme Wi-Fi)
+
+  Versjon: 1.1.0
+  Modell: claude-sonnet-5-6  (DEMO-MODUS – ingen API-nøkkel i .env)
+  Kunnskapsbase: 8 notater (ca. 34k tokens)
+
+  Stopp med Ctrl+C.
+

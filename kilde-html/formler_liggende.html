@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><title>Formelsamling forklart</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"DejaVu Sans Condensed","DejaVu Sans",sans-serif;font-size:8.4pt;line-height:1.36;color:#1c2230}
+h1{font-size:14pt;margin:0 0 1mm}
+.lead{color:#555;margin:0 0 3mm}
+h2{font-size:11pt;color:#fff;background:#0e6f68;border-radius:1.2mm;padding:1mm 2.5mm;margin:4mm 0 2mm;break-after:avoid}
+.card{border:0.3mm solid #9aa;border-radius:1.6mm;padding:2mm 3mm;margin:0 0 2.6mm;break-inside:avoid}
+.card h3{margin:0 0 1.2mm;font-size:10pt;color:#0e6f68}
+.f{font-family:"DejaVu Serif",serif;font-size:10.5pt;text-align:center;margin:1.2mm 0 1.6mm}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 0.6mm}
+.fr>span{display:block;padding:0 0.8mm}.fr>span:first-child{border-bottom:0.25mm solid #1c2230}
+.sq{border-top:0.25mm solid #1c2230;padding-left:0.6mm}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.row3{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:8pt;margin:0.5mm 0 1mm}
+td,th{border-bottom:0.2mm solid #d4d4cc;padding:0.5mm 1mm;text-align:left;vertical-align:top}
+th{background:#eceae3}
+td:first-child{font-family:"DejaVu Serif",serif;white-space:nowrap;font-weight:bold}
+.inv{background:#e3f1ef;border-radius:1.2mm;padding:1.2mm 2mm;margin:1.2mm 0}
+.inv b:first-child{color:#0e6f68}
+.inv .f{margin:0.6mm 0;font-size:9.6pt;text-align:left}
+.ex{background:#eef3f8;border-left:1mm solid #5b86ad;border-radius:1mm;padding:1.2mm 2mm;margin:1.2mm 0}
+.ex b:first-child{color:#2b5175}
+.ex .s{font-family:"DejaVu Serif",serif}
+.obs{background:#fbeedd;border-left:1mm solid #a8520a;border-radius:1mm;padding:1.2mm 2mm;margin:1.2mm 0}
+p{margin:0.6mm 0 1mm}
+svg{display:block}
+svg text{font-family:"DejaVu Sans Condensed",sans-serif}
+.pb{break-before:page}
+
+body{font-size:7.6pt;line-height:1.3}
+.cols{column-count:2;column-gap:5mm}
+h1{font-size:12pt}
+h2{font-size:9.5pt;margin:2mm 0 1.5mm;break-inside:avoid}
+.card{padding:1.5mm 2.4mm;margin:0 0 2mm}
+.card h3{font-size:9pt}
+.f{font-size:9.2pt;margin:0.8mm 0 1.2mm}
+table{font-size:7.2pt}
+svg{transform-origin:top left}
+</style></head><body>
+
+<h1>Formelsamling i måleteknikk – forklart</h1>
+<div class="cols"><p class="lead">Lærerens formelark (23.11.26) gått gjennom formel for formel: hva den betyr, hva hver bokstav er, formelen snudd, og regneeksempler. Teal-bokser = snudde formler. Blå bokser = eksempler.</p>
+
+<div class="card"><h3>Tips før du regner</h3>
+<div class="row"><div>
+<p><b>1. Skriv opp det du vet</b> med enhet. <b>2. Gjør om til SI-enheter</b> før du setter inn: mm → m, bar → Pa, m³/h → m³/s. <b>3. Snu formelen først</b>, sett inn tall til slutt. <b>4. Sjekk svaret:</b> er størrelsen fornuftig?</p></div>
+<div><table><tr><th>Omregning</th><th></th></tr>
+<tr><td>1 bar</td><td>= 100 000 Pa = 100 kPa</td></tr>
+<tr><td>1 mm</td><td>= 0,001 m (75 mm = 0,075 m)</td></tr>
+<tr><td>1 m³/s</td><td>= 3600 m³/h · 1 m³ = 1000 l</td></tr>
+<tr><td>g</td><td>= 9,81 m/s²</td></tr></table></div></div></div>
+
+
+<div class="card"><h3>D/p-celle (differansetrykkcelle)</h3>
+<div class="row3">
+<svg width="150" height="120" viewBox="0 0 150 120"><rect x="40" y="18" width="70" height="66" rx="6" fill="#e7e5df" stroke="#333" stroke-width="1.5"/><rect x="47" y="25" width="24" height="52" fill="#cfe6f5"/><rect x="79" y="25" width="24" height="52" fill="#cfe6f5"/><path d="M75 22C70 40 70 62 75 80" fill="none" stroke="#0e6f68" stroke-width="2.5"/><text x="59" y="56" text-anchor="middle" font-size="13" font-weight="bold">+</text><text x="91" y="56" text-anchor="middle" font-size="13" font-weight="bold">−</text><line x1="4" y1="51" x2="40" y2="51" stroke="#333" stroke-width="2"/><line x1="110" y1="51" x2="146" y2="51" stroke="#333" stroke-width="2"/><text x="4" y="44" font-size="10" font-weight="bold">HP (p₁)</text><text x="146" y="44" text-anchor="end" font-size="10" font-weight="bold">LP (p₂)</text><rect x="62" y="84" width="26" height="14" fill="#fde3d6" stroke="#d9622b" stroke-width="1.5"/><line x1="75" y1="98" x2="75" y2="108" stroke="#333" stroke-width="1.5"/><text x="75" y="118" text-anchor="middle" font-size="9">4–20 mA ∝ Δp</text><text x="75" y="12" text-anchor="middle" font-size="9" fill="#0e6f68">målemembran, silikonolje</text></svg>
+<div><p><b>Måler forskjellen mellom to trykk:</b> Δp = p₁ − p₂. Trykket på høytrykkssiden (HP, +) og lavtrykkssiden (LP, −) virker mot hver sin side av en målemembran. Membranen beveger seg med Δp, og bevegelsen måles som endring i kapasitans (C = ε·A/l) eller resistans → 4–20 mA.</p>
+<p><b>Oppbygning:</b> To kamre fylt med silikonolje, isolasjonsmembraner mot prosessen, målemembran i midten.</p></div></div>
+<table>
+<tr><td>Trykk</td><td>LP åpen mot atmosfæren → måler overtrykk</td></tr>
+<tr><td>Nivå</td><td>HP i bunnen, LP i toppen (lukket tank): h = (p<sub>h</sub> − p<sub>l</sub>)/ρg</td></tr>
+<tr><td>Strømning</td><td>HP før og LP etter måleskive/venturi: q̇ = k·√Δp</td></tr>
+<tr><td>Filter/ventil</td><td>Trykkfall over filter (tett?) eller ventil (flashing)</td></tr></table>
+<p><b>3-ventils manifold:</b> HP-ventil, LP-ventil og utjevningsventil (bypass). <b>Idriftsetting:</b> 1) utjevning åpen, 2) åpne HP, 3) steng utjevning, 4) åpne LP. <b>Ut av drift:</b> steng LP → åpne utjevning → steng HP. Da får cellen aldri fullt trykk på bare én side (overbelastning). Utjevning åpen = Δp 0 → brukes til å sjekke nullpunktet.</p>
+<p><b>+</b> Allsidig, nøyaktig, standard i industrien. <b>−</b> Impulsrør kan tettes, fryse eller få kondens/luft; static pressure effect gir liten nullpunktfeil.</p></div>
+
+<div class="card"><h3>Forrigling</h3>
+<p><b>Forrigling</b> (eng. interlock) er en betingelse i styringen som <b>hindrer</b> eller <b>stopper</b> en handling når det ikke er trygt. Signalet fra en måler eller bryter brukes til å sperre et utstyr, uavhengig av hva operatøren gjør.</p>
+<table>
+<tr><td>Eksempel</td><td>Forrigling</td></tr>
+<tr><td>Pumpe</td><td>Kan ikke starte (eller stopper) ved lavt nivå i tanken – tørrkjøringsvern (LSL)</td></tr>
+<tr><td>Innløpsventil</td><td>Stenges ved høyt nivå – overfyllingsvern (LSH)</td></tr>
+<tr><td>Elektrokjele</td><td>Varmen kan ikke slås på uten vann (flottørbryter) eller ved for høyt trykk (pressostat)</td></tr>
+<tr><td>Varmepumpe</td><td>Kompressor stopper ved for høyt/lavt trykk (HP-/LP-pressostat)</td></tr></table>
+<p><b>Feilsikker:</b> Bruk NC-kontakt / brudd gir stopp, slik at kabelbrudd eller feil gir trygg tilstand. <b>2 av 3 (2oo3):</b> tre givere, minst to må gi signal før stopp → sikkert, og færre falske stopp. Forriglinger tilbakestilles normalt manuelt (kvittering) når årsaken er borte.</p></div>
+<h2>1. Grunnleggende formler (gjelder alle temaer)</h2>
+
+<div class="card"><h3>1.1 Utgangssignal fra måleomformer</h3>
+<div class="f">Utgangssignal = <span class="fr"><span>Signalomfang</span><span>Måleomfang</span></span>·(Målt verdi − Målenullpunkt) + Signalnullpunkt</div>
+<div class="f" style="font-size:9.5pt">= <span class="fr"><span>Høyeste signalverdi − laveste signalverdi</span><span>Span − Zero</span></span>·(målt verdi − Zero) + laveste signalverdi</div>
+<div class="row3">
+<svg width="190" height="150" viewBox="0 0 190 150"><line x1="30" y1="125" x2="185" y2="125" stroke="#333" stroke-width="1.5"/><line x1="30" y1="125" x2="30" y2="8" stroke="#333" stroke-width="1.5"/><line x1="45" y1="110" x2="170" y2="25" stroke="#0e6f68" stroke-width="2.5"/><line x1="30" y1="110" x2="45" y2="110" stroke="#999" stroke-dasharray="3 3"/><line x1="45" y1="110" x2="45" y2="125" stroke="#999" stroke-dasharray="3 3"/><line x1="30" y1="25" x2="170" y2="25" stroke="#999" stroke-dasharray="3 3"/><line x1="170" y1="25" x2="170" y2="125" stroke="#999" stroke-dasharray="3 3"/><line x1="30" y1="54" x2="126" y2="54" stroke="#a8520a" stroke-dasharray="3 3"/><line x1="126" y1="54" x2="126" y2="125" stroke="#a8520a" stroke-dasharray="3 3"/><circle cx="126" cy="54" r="3.5" fill="#a8520a"/><text x="26" y="113" text-anchor="end" font-size="10">4</text><text x="26" y="28" text-anchor="end" font-size="10">20</text><text x="26" y="57" text-anchor="end" font-size="10" fill="#a8520a">14,4</text><text x="45" y="137" text-anchor="middle" font-size="10">15</text><text x="126" y="137" text-anchor="middle" font-size="10" fill="#a8520a">28</text><text x="170" y="137" text-anchor="middle" font-size="10">35</text><text x="45" y="148" text-anchor="middle" font-size="9">Zero</text><text x="170" y="148" text-anchor="middle" font-size="9">Span</text><text x="4" y="8" font-size="9">mA</text></svg>
+<div><table>
+<tr><td>Utgangssignal</td><td>Signalet ut fra måleomformeren nå (mA, V eller bar)</td></tr>
+<tr><td>Signalomfang</td><td>Høyeste − laveste signal. 4–20 mA → 16 mA. 0,2–1 bar → 0,8 bar</td></tr>
+<tr><td>Måleomfang</td><td>Span − Zero = hvor stort område som måles (35 − 15 = 20 bar)</td></tr>
+<tr><td>Målt verdi</td><td>Prosessverdien akkurat nå (trykk, nivå, temperatur …)</td></tr>
+<tr><td>Målenullpunkt (Zero)</td><td>Nedre målegrense – gir laveste signal (4 mA)</td></tr>
+<tr><td>Signalnullpunkt</td><td>Laveste signalverdi (4 mA)</td></tr></table>
+<p>Grafen er en rett linje: <i>y = a·x + b</i>. Brøken er stigningstallet, signalnullpunktet er startverdien.</p></div></div>
+<div class="ex"><b>Eksempel 1:</b> Trykkmåler 15–35 bar, 4–20 mA. Trykket er 28 bar. Hva er signalet?
+<div class="s">I = 16 mA / 20 bar · (28 − 15) bar + 4 mA = 0,8 · 13 + 4 = <b>14,4 mA</b></div></div>
+<div class="ex"><b>Eksempel 2:</b> Nivåmåler 0–6 m, 4–20 mA. Nivået er 1,5 m. <span class="s">I = 16/6 · (1,5 − 0) + 4 = <b>8 mA</b></span></div>
+<div class="ex"><b>Eksempel 3 (temperatur, negativt nullpunkt):</b> −20 til 80 °C, 4–20 mA. Temperaturen er 30 °C.
+<span class="s">I = 16/100 · (30 − (−20)) + 4 = 0,16 · 50 + 4 = <b>12 mA</b></span> (minus minus blir pluss!)</div>
+<div class="inv"><b>Snudd – finn målt verdi:</b>
+<div class="f">Målt verdi = <span class="fr"><span>(Utgangssignal − Signalnullpunkt) · Måleomfang</span><span>Signalomfang</span></span> + Målenullpunkt</div>
+<b>Finn prosent av måleområdet:</b> <span class="f" style="display:inline">% = (I − 4)/16 · 100</span></div>
+</div>
+
+<div class="card"><h3>1.2 Målt verdi (lærerens versjon)</h3>
+<div class="f">Målt verdi = − <span class="fr"><span>(− utgangssignal + signalnullpunkt) · måleomfang</span><span>signalomfang</span></span> + målenullpunkt</div>
+<p>Dette er formel 1.1 snudd. De to minustegnene opphever hverandre, så den er <b>akkurat den samme</b> som den enklere: målt verdi = (I − 4)·måleomfang/16 + nullpunkt. Bruk den du synes er lettest.</p>
+<div class="ex"><b>Eksempel:</b> Måler 15–35 bar viser 12 mA. <span class="s">Målt = (12 − 4) · 20 / 16 + 15 = 10 + 15 = <b>25 bar</b></span><br>
+Temperaturmåler −20 til 80 °C viser 6 mA: <span class="s">(6 − 4) · 100/16 + (−20) = 12,5 − 20 = <b>−7,5 °C</b></span></div>
+<div class="inv"><b>Andre snudde former (hvis noe annet mangler):</b>
+<div class="f">Målenullpunkt = Målt − <span class="fr"><span>(I − 4)·Måleomfang</span><span>16</span></span>&nbsp;&nbsp;&nbsp;&nbsp;Måleomfang = <span class="fr"><span>16·(Målt − Zero)</span><span>I − 4</span></span></div>
+Eks.: Nullpunkt 0, målt 3 m gir 12 mA → måleomfang = 16·3/8 = 6 m.</div></div>
+
+<div class="card"><h3>1.3 Forsterkning</h3>
+<div class="f">Forsterkning = <span class="fr"><span>måleomfang for utgangssignalet</span><span>måleomfang for inngangssignalet</span></span> = <span class="fr"><span>Signalomfang</span><span>Måleomfang</span></span></div>
+<p>Forteller hvor mye utgangen endres når inngangen endres <b>én enhet</b>. Det er stigningstallet på linjen. Enheten blir f.eks. mA/bar eller mA/°C.</p>
+<div class="ex"><b>Eksempel:</b> 15–35 bar, 4–20 mA: <span class="s">16 mA/20 bar = <b>0,8 mA/bar</b></span>. Øker trykket 5 bar, øker signalet 5 · 0,8 = 4 mA.<br>
+Temperatur 0–400 °C, 4–20 mA: <span class="s">16/400 = <b>0,04 mA/°C</b></span>.</div>
+<div class="inv"><b>Snudd:</b> Endring ut = Forsterkning · endring inn  ·  Endring inn = Endring ut / Forsterkning<br>Eks.: Signalet stiger 2 mA på måler med 0,8 mA/bar → trykket steg 2/0,8 = 2,5 bar.</div></div>
+
+<div class="card"><h3>1.4 Nøyaktighet</h3>
+<div class="f">Nøyaktighet = <span class="fr"><span>avvik</span><span>måleomfang</span></span> · 100 %</div>
+<table><tr><td>avvik</td><td>Forskjellen mellom det instrumentet viser og riktig verdi (fra referansen)</td></tr>
+<tr><td>måleomfang</td><td>Span − Zero, i samme enhet som avviket. Regner du i mA: bruk 16 mA</td></tr></table>
+<div class="ex"><b>Eksempel 1:</b> Måleomfang 20 bar, instrumentet viser 0,05 bar feil: <span class="s">0,05/20 · 100 = <b>0,25 %</b></span><br>
+<b>Eksempel 2 (kalibrering i mA):</b> Ved 0 % skal den vise 4,000 mA, men viser 3,950 mA: <span class="s">(3,950 − 4,000)/16 · 100 = <b>−0,31 %</b></span></div>
+<div class="inv"><b>Snudd – største tillatte avvik:</b> <span class="f" style="display:inline">avvik = nøyaktighet(%) · måleomfang / 100</span><br>Eks.: ±0,5 % på en 0–10 m nivåmåler → ±0,5 · 10/100 = <b>±0,05 m = ±5 cm</b>.</div></div>
+
+<h2>2. Trykk og nivå</h2>
+
+<div class="card"><h3>2.1 Trykk = kraft per areal</h3>
+<div class="row3">
+<svg width="120" height="110" viewBox="0 0 120 110"><rect x="25" y="30" width="70" height="75" fill="#e7e5df" stroke="#333" stroke-width="1.5"/><rect x="29" y="55" width="62" height="47" fill="#cfe6f5"/><rect x="29" y="46" width="62" height="9" fill="#999" stroke="#333"/><line x1="60" y1="4" x2="60" y2="42" stroke="#a8520a" stroke-width="2.5"/><polygon points="60,46 55,37 65,37" fill="#a8520a"/><text x="66" y="20" font-size="13" fill="#a8520a" font-weight="bold">F</text><text x="60" y="84" text-anchor="middle" font-size="13" font-weight="bold">P</text><text x="100" y="54" font-size="11">A</text></svg>
+<div><div class="f">P = <span class="fr"><span>F</span><span>A</span></span></div>
+<table><tr><td>P</td><td>Trykk i pascal, Pa (= N/m²)</td></tr><tr><td>F</td><td>Kraft i newton, N</td></tr><tr><td>A</td><td>Areal i m²</td></tr></table></div></div>
+<div class="inv"><b>Snudd:</b> <span class="f" style="display:inline">F = P · A&nbsp;&nbsp;&nbsp;&nbsp;A = F / P</span></div>
+<div class="ex"><b>Eksempel 1:</b> 10 bar virker på et stempel med d = 50 mm. Kraften?
+<div class="s">A = π · 0,05²/4 = 1,963·10⁻³ m²&nbsp;&nbsp;&nbsp;&nbsp;F = 1 000 000 Pa · 1,963·10⁻³ m² = <b>1963 N</b> (ca. 200 kg)</div>
+<b>Eksempel 2:</b> 500 N på 25 cm² = 0,0025 m²: <span class="s">P = 500/0,0025 = 200 000 Pa = <b>2 bar</b></span></div></div>
+
+<div class="card"><h3>2.2 Hydrostatisk trykk og nivå</h3>
+<div class="row3">
+<svg width="120" height="120" viewBox="0 0 120 120"><path d="M15 10V110H95V10" fill="none" stroke="#333" stroke-width="2"/><rect x="16" y="40" width="78" height="69" fill="#cfe6f5"/><line x1="16" y1="40" x2="94" y2="40" stroke="#3c7fb5" stroke-width="2"/><line x1="95" y1="100" x2="105" y2="100" stroke="#333" stroke-width="2"/><rect x="103" y="92" width="16" height="16" fill="#fde3d6" stroke="#d9622b" stroke-width="2"/><line x1="7" y1="42" x2="7" y2="98" stroke="#a8520a" stroke-width="2"/><text x="10" y="74" font-size="12" fill="#a8520a" font-weight="bold">h</text><text x="55" y="80" text-anchor="middle" font-size="13">ρ</text><line x1="4" y1="100" x2="95" y2="100" stroke="#888" stroke-dasharray="3 3"/></svg>
+<div><div class="f">P = ρ · g · h&nbsp;&nbsp;&nbsp;&nbsp; h = <span class="fr"><span>P</span><span>ρ · g</span></span></div>
+<table><tr><td>P</td><td>Trykket fra væsken i Pa (overtrykk)</td></tr><tr><td>ρ (rho)</td><td>Tetthet i kg/m³ (vann 1000, sjøvann ca. 1025)</td></tr><tr><td>g</td><td>Tyngdeakselerasjon 9,81 m/s²</td></tr><tr><td>h</td><td>Væskehøyde over målepunktet i m</td></tr></table></div></div>
+<div class="inv"><b>Snudd:</b> <span class="f" style="display:inline">h = P/(ρg)&nbsp;&nbsp;&nbsp;&nbsp;ρ = P/(g·h)</span><br>Lukket tank med d/p-celle: <span class="f" style="display:inline">h = (P<sub>h</sub> − P<sub>l</sub>)/(ρg)</span> — trekk fra trykket på LP-siden først.</div>
+<div class="ex"><b>Eksempel 1:</b> Sjøvann ρ = 1025, h = 2,5 m: <span class="s">P = 1025 · 9,81 · 2,5 = 25 140 Pa = <b>25,1 kPa</b> = 0,25 bar</span><br>
+<b>Eksempel 2:</b> Transmitter viser 0,45 bar, ρ = 1150: <span class="s">h = 45 000/(1150 · 9,81) = <b>3,99 m</b></span><br>
+<b>Eksempel 3:</b> 2,5 m væske gir 25 140 Pa. Tettheten? <span class="s">ρ = 25 140/(9,81 · 2,5) = <b>1025 kg/m³</b></span><br>
+<b>Eksempel 4 (lukket tank):</b> P<sub>h</sub> = 2,48 bar, P<sub>l</sub> = 2 bar, ρ = 1040: <span class="s">h = 48 000/(1040 · 9,81) = <b>4,70 m</b></span></div>
+<div class="obs"><b>Husk:</b> trykket må være i <b>Pa</b>. 0,45 bar = 45 000 Pa. Tommelfingerregel: 10 m vann ≈ 1 bar.</div></div>
+
+<h2>3. Temperatur</h2>
+
+<div class="card"><h3>3.1 Resistans i en leder</h3>
+<div class="f">R = <span class="fr"><span>ρ · l</span><span>A</span></span></div>
+<table><tr><td>R</td><td>Resistans i ohm, Ω</td></tr><tr><td>ρ (rho)</td><td><b>Resistivitet</b> (ikke tetthet!). Kobber: 0,0175 Ω·mm²/m</td></tr><tr><td>l</td><td>Lederens lengde i m</td></tr><tr><td>A</td><td>Tverrsnitt i mm² (når ρ er i Ω·mm²/m)</td></tr></table>
+<p>Brukes til å forstå <b>strekklapper</b> (lengre og tynnere leder → større R) og <b>ledningsmotstand</b> i Pt100-kretser.</p>
+<div class="inv"><b>Snudd:</b> <span class="f" style="display:inline">l = R·A/ρ&nbsp;&nbsp;&nbsp;&nbsp;A = ρ·l/R&nbsp;&nbsp;&nbsp;&nbsp;ρ = R·A/l</span></div>
+<div class="ex"><b>Eksempel:</b> Pt100 med 2-lederkobling, 50 m kobberkabel 1,5 mm². Én leder: <span class="s">R = 0,0175 · 50/1,5 = 0,58 Ω</span>. To ledere = <b>1,17 Ω</b> ekstra.
+Pt100 endrer seg 0,391 Ω/°C, så feilen blir <span class="s">1,17/0,391 ≈ <b>3 °C</b></span>. Derfor bruker vi 3- eller 4-lederkobling!</div></div>
+
+<div class="card"><h3>3.2 Pt100 – resistans og temperatur</h3>
+<div class="row3">
+<svg width="140" height="120" viewBox="0 0 140 120"><line x1="25" y1="100" x2="135" y2="100" stroke="#333" stroke-width="1.5"/><line x1="25" y1="100" x2="25" y2="8" stroke="#333" stroke-width="1.5"/><path d="M25 80Q80 50 130 22" fill="none" stroke="#0e6f68" stroke-width="2.5"/><text x="21" y="83" text-anchor="end" font-size="10">100</text><text x="4" y="10" font-size="9">R (Ω)</text><text x="130" y="113" text-anchor="end" font-size="9">t (°C)</text><text x="25" y="113" text-anchor="middle" font-size="10">0</text></svg>
+<div><div class="f">R<sub>t</sub> = R<sub>0</sub>(1 + α·t + β·t²)</div>
+<table><tr><td>R<sub>t</sub></td><td>Resistans ved temperaturen t</td></tr><tr><td>R<sub>0</sub></td><td>Resistans ved 0 °C: <b>100 Ω</b> for Pt100 (1000 Ω for Pt1000)</td></tr><tr><td>t</td><td>Temperatur i °C</td></tr><tr><td>α</td><td>3,91·10⁻³ per °C (= 0,00391)</td></tr><tr><td>β</td><td>−577,5·10⁻⁹ = −5,775·10⁻⁷ per °C²</td></tr></table></div></div>
+<div class="obs"><b>Om enhetene på arket:</b> «α = 3,91 mΩ/°C» betyr 3,91 milli-ohm per ohm per grad, altså 0,00391 /°C. «β = −577,5 nΩ/°C» betyr −577,5·10⁻⁹ /°C². Sett inn som <b>0,00391</b> og <b>−0,0000005775</b>. β-leddet er en liten korreksjon fordi kurven bøyer litt; det er alltid negativt.</div>
+<div class="ex"><b>Eksempel 1:</b> Hva er R ved 100 °C?
+<div class="s">R = 100 · (1 + 0,00391 · 100 + (−5,775·10⁻⁷) · 100²) = 100 · (1 + 0,391 − 0,005775) = <b>138,5 Ω</b></div>
+<b>Eksempel 2:</b> Ved 50 °C: <span class="s">R = 100 · (1 + 0,1955 − 0,00144) = <b>119,4 Ω</b></span></div>
+<div class="inv"><b>Snudd – finn temperatur fra resistans (enkel, uten β):</b>
+<div class="f">t ≈ <span class="fr"><span>R<sub>t</sub>/R<sub>0</sub> − 1</span><span>α</span></span></div>
+Eks.: R = 119,4 Ω → t ≈ (1,194 − 1)/0,00391 = <b>49,6 °C</b> (riktig: 50 °C – β-leddet gir den lille forskjellen).<br>
+<b>Nøyaktig (andregradslikning):</b> <span class="f" style="display:inline">t = (−α + √(α² − 4β(1 − R<sub>t</sub>/R<sub>0</sub>))) / (2β)</span> gir 50,0 °C. Den enkle er som regel godt nok.</div></div>
+
+<h2>4. Strømning</h2>
+
+<div class="card"><h3>4.1 Kontinuitetslikningen</h3>
+<div class="row3">
+<svg width="170" height="90" viewBox="0 0 170 90"><path d="M5 15H60L90 32H165V58H90L60 75H5Z" fill="#cfe6f5" stroke="none"/><path d="M5 15H60L90 32H165M5 75H60L90 58H165" fill="none" stroke="#333" stroke-width="2"/><line x1="15" y1="45" x2="40" y2="45" stroke="#a8520a" stroke-width="2"/><polygon points="45,45 37,41 37,49" fill="#a8520a"/><line x1="105" y1="45" x2="145" y2="45" stroke="#a8520a" stroke-width="3"/><polygon points="152,45 142,39 142,51" fill="#a8520a"/><text x="30" y="35" text-anchor="middle" font-size="11">A₁, v₁</text><text x="128" y="72" text-anchor="middle" font-size="11">A₂, v₂</text></svg>
+<div><div class="f">A₁ · v₁ = A₂ · v₂&nbsp;&nbsp;&nbsp;&nbsp;→&nbsp;&nbsp;&nbsp;&nbsp;d₁² · v₁ = d₂² · v₂</div>
+<p>Det som strømmer inn i et rør, må strømme ut. Blir røret <b>smalere</b>, må væsken gå <b>fortere</b>. Fordi A = πd²/4, kan π/4 strykes – derfor kan du bruke diameter i andre.</p></div></div>
+<div class="inv"><b>Snudd:</b> <span class="f" style="display:inline">v₂ = v₁ · (d₁/d₂)²&nbsp;&nbsp;&nbsp;&nbsp;d₂ = d₁ · √(v₁/v₂)</span></div>
+<div class="ex"><b>Eksempel 1:</b> d₁ = 100 mm, v₁ = 2 m/s, d₂ = 50 mm: <span class="s">v₂ = 2 · (100/50)² = 2 · 4 = <b>8 m/s</b></span> (halv diameter = fire ganger fart)<br>
+<b>Eksempel 2:</b> Hvilken diameter gir 3 m/s hvis d₁ = 80 mm og v₁ = 1,2 m/s? <span class="s">d₂ = 80 · √(1,2/3) = <b>50,6 mm</b></span></div></div>
+
+<div class="card"><h3>4.2 Bernoullis likning</h3>
+<div class="f">P₁ + ½·ρ·v₁² = P₂ + ½·ρ·v₂²</div>
+<table><tr><td>P</td><td>Statisk trykk i Pa (det et manometer på røret viser)</td></tr><tr><td>½·ρ·v²</td><td>Dynamisk trykk – energien i bevegelsen</td></tr><tr><td>1 og 2</td><td>To steder i samme rør, f.eks. før og i innsnevringen</td></tr></table>
+<p>Summen av statisk og dynamisk trykk er den samme hele veien (uten tap). Når farten øker, <b>faller</b> det statiske trykket. Dette bruker måleskive, venturi og pitotrør: d/p-cellen måler trykkfallet.</p>
+<div class="inv"><b>Snudd:</b>
+<div class="f">v₂ = √( (P₁ + (ρ/2)·v₁² − P₂) · 2 / ρ )</div>
+<div class="f">P₂ = P₁ + ½ρ(v₁² − v₂²)&nbsp;&nbsp;&nbsp;&nbsp;ΔP = P₁ − P₂ = ½ρ(v₂² − v₁²)</div></div>
+<div class="ex"><b>Eksempel 1 (finn v₂):</b> Vann, P₁ = 200 kPa, v₁ = 2 m/s, P₂ = 170 kPa.
+<div class="s">v₂ = √((200 000 + 500·2² − 170 000)·2/1000) = √(32 000·2/1000) = √64 = <b>8 m/s</b></div>
+<b>Eksempel 2 (finn trykkfallet):</b> Fra 2 til 8 m/s i vann: <span class="s">ΔP = ½·1000·(64 − 4) = 30 000 Pa = <b>0,3 bar</b></span></div>
+<div class="obs"><b>Tips:</b> Regn først ut v₂ med kontinuitetslikningen (4.1), og bruk så Bernoulli for trykket. Husk ½·ρ = 500 for vann.</div></div>
+
+<div class="card"><h3>4.3 Volumstrøm</h3>
+<div class="f">q̇ = A · v</div>
+<table><tr><td>q̇</td><td>Volumstrøm i m³/s – hvor mange kubikk som passerer per sekund</td></tr><tr><td>A</td><td>Rørets innvendige tverrsnitt i m² (= π·d²/4)</td></tr><tr><td>v</td><td>Middelhastighet i m/s</td></tr></table>
+<div class="inv"><b>Snudd:</b> <span class="f" style="display:inline">v = q̇/A&nbsp;&nbsp;&nbsp;&nbsp;A = q̇/v&nbsp;&nbsp;&nbsp;&nbsp;d = √(4·q̇ / (π·v))&nbsp;&nbsp;&nbsp;&nbsp;t = V/q̇</span></div>
+<div class="ex"><b>Eksempel 1 (sluttprøven):</b> d = 75 mm, v = 2,6 m/s: <span class="s">q̇ = π·0,075²/4 · 2,6 = <b>11,49·10⁻³ m³/s</b> = 41,4 m³/h</span><br>
+<b>Eksempel 2 (fylletid):</b> Tank på 12,57 m³: <span class="s">t = 12,57/0,01149 = 1094 s = <b>18 min 14 s</b></span><br>
+<b>Eksempel 3 (finn hastighet):</b> 40 m³/h i DN80 (d = 80 mm): <span class="s">q̇ = 40/3600 = 0,0111 m³/s, A = 5,03·10⁻³ m², v = <b>2,21 m/s</b></span><br>
+<b>Eksempel 4 (velg rør):</b> 40 m³/h og maks 2 m/s: <span class="s">d = √(4·0,0111/(π·2)) = 0,084 m = <b>84 mm</b></span></div></div>
+
+<div class="card"><h3>4.4 Massestrøm</h3>
+<div class="f">ṁ = q̇ · ρ</div>
+<table><tr><td>ṁ</td><td>Massestrøm i kg/s – hvor mange kilo som passerer per sekund</td></tr><tr><td>q̇</td><td>Volumstrøm i m³/s</td></tr><tr><td>ρ</td><td>Tetthet i kg/m³</td></tr></table>
+<p>Massestrøm endres ikke med temperatur og trykk, men det gjør volumstrømmen (for gass særlig). Coriolismåleren måler ṁ direkte.</p>
+<div class="inv"><b>Snudd:</b> <span class="f" style="display:inline">q̇ = ṁ/ρ&nbsp;&nbsp;&nbsp;&nbsp;ρ = ṁ/q̇</span></div>
+<div class="ex"><b>Eksempel 1:</b> q̇ = 11,49·10⁻³ m³/s, ρ = 1125: <span class="s">ṁ = 0,01149 · 1125 = <b>12,9 kg/s</b></span><br>
+<b>Eksempel 2:</b> En coriolis viser 5 kg/s olje med ρ = 850: <span class="s">q̇ = 5/850 = 5,88·10⁻³ m³/s = <b>21,2 m³/h</b></span></div></div>
+
+<h2>5. Geometri</h2>
+<div class="card"><h3>5.1 Areal, volum og omkrets</h3>
+<div class="row3">
+<svg width="110" height="120" viewBox="0 0 110 120"><ellipse cx="55" cy="20" rx="40" ry="10" fill="#e3f1ef" stroke="#0e6f68" stroke-width="2"/><path d="M15 20V100A40 10 0 0 0 95 100V20" fill="none" stroke="#333" stroke-width="2"/><line x1="15" y1="20" x2="95" y2="20" stroke="#333" stroke-dasharray="3 3"/><text x="55" y="16" text-anchor="middle" font-size="11" font-weight="bold">d</text><line x1="104" y1="22" x2="104" y2="98" stroke="#a8520a" stroke-width="2"/><text x="96" y="64" font-size="12" fill="#a8520a" font-weight="bold" text-anchor="end">h</text></svg>
+<div><div class="f">A = π·r² = <span class="fr"><span>π·d²</span><span>4</span></span>&nbsp;&nbsp;&nbsp;&nbsp;V = A·h&nbsp;&nbsp;&nbsp;&nbsp;O = 2πr = π·d</div>
+<table><tr><td>A</td><td>Areal av sirkel (rør, tank) i m²</td></tr><tr><td>r, d</td><td>Radius og diameter (d = 2r) i m</td></tr><tr><td>V</td><td>Volum av sylinder i m³</td></tr><tr><td>h</td><td>Høyde i m</td></tr><tr><td>O</td><td>Omkrets i m</td></tr></table></div></div>
+<div class="inv"><b>Snudd:</b> <span class="f" style="display:inline">d = √(4A/π)&nbsp;&nbsp;&nbsp;&nbsp;r = √(A/π)&nbsp;&nbsp;&nbsp;&nbsp;h = V/A&nbsp;&nbsp;&nbsp;&nbsp;d = O/π</span></div>
+<div class="ex"><b>Eksempel 1 (sluttprøven):</b> Tank d = 2 m, h = 4 m: <span class="s">A = π·2²/4 = 3,14 m², V = 3,14 · 4 = <b>12,57 m³</b></span><br>
+<b>Eksempel 2:</b> Hvor høyt står 9 m³ i samme tank? <span class="s">h = 9/3,14 = <b>2,86 m</b></span><br>
+<b>Eksempel 3:</b> Rør d = 75 mm: <span class="s">A = π·0,075²/4 = <b>4,42·10⁻³ m²</b></span> (husk mm → m først!)</div></div>
+
+<div class="card"><h3>Ekstra: tetthet og blanding (sluttprøven brukte dette)</h3>
+<div class="f">ρ = m/V&nbsp;&nbsp;&nbsp;&nbsp;m = ρ·V&nbsp;&nbsp;&nbsp;&nbsp;ρ<sub>blanding</sub> = (m₁ + m₂)/(V₁ + V₂)</div>
+<p>Varmes væske opp, er <b>massen den samme</b>, men volumet øker: V₂ = V₁ · ρ₁/ρ₂.</p>
+<div class="ex"><b>Eksempel:</b> 12,57 m³ med ρ = 1125 varmes til ρ = 1090: <span class="s">V₂ = 12,57 · 1125/1090 = <b>12,97 m³</b></span>. Blandes med 1,5 m³ (ρ = 2500): <span class="s">ρ = (14 137 + 3750)/(12,97 + 1,5) = <b>1236 kg/m³</b></span></div></div>
+
+<div class="obs"><b>Står ikke lenger på det nye arket</b> (men stod på arket fra 27.11.25): Reynolds tall Re = ρvD/μ, kvadratisk måling q̇ = k√(Δp/ρ), gasshastighet v = √(2(p<sub>t</sub> − p<sub>s</sub>)/ρ) og kapasitans C = ε·A/l. Kan være lurt å kunne dem likevel.</div>
+</div></body></html>

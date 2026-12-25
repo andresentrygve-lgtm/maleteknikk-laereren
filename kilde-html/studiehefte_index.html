@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Måleteknikk – studiehefte og formelsamling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async id="mj"></script>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1c2230; --soft:#545c6b; --line:#d9d6cc;
+  --ac:#0e6f68; --ac-t:#e3f1ef; --warm:#a8520a; --warm-t:#fbeedd; --bad:#a3271f; --good:#2c6e2f;
+  --water:#cfe6f5; --water-s:#5b9ac4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:17px;line-height:1.65}
+header{background:var(--ink);color:#fff;padding:22px 20px 0}
+header h1{margin:0 auto;max-width:980px;font-size:1.55rem;letter-spacing:.2px}
+header p{margin:4px auto 14px;max-width:980px;color:#c9ccd4;font-size:.95rem}
+nav{max-width:980px;margin:0 auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#dfe2e8;text-decoration:none;padding:9px 13px;border-radius:8px 8px 0 0;font-size:.95rem}
+nav a:hover{background:#2c3446}
+nav a.on{background:var(--bg);color:var(--ink);font-weight:700}
+main{max-width:980px;margin:0 auto;padding:24px 20px 80px}
+section{display:none}
+section.on{display:block}
+h2{font-size:1.45rem;margin:.2em 0 .6em;border-bottom:3px solid var(--ac);padding-bottom:6px}
+h3{font-size:1.15rem;margin:1.8em 0 .5em;color:var(--ac)}
+h4{margin:1.2em 0 .3em;font-size:1rem}
+p{margin:.5em 0 .8em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.key{background:var(--ac-t);border-left:5px solid var(--ac);border-radius:8px;padding:12px 16px;margin:14px 0}
+.obs{background:var(--warm-t);border-left:5px solid var(--warm);border-radius:8px;padding:12px 16px;margin:14px 0}
+.key b:first-child,.obs b:first-child{display:block;margin-bottom:2px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eceae3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+figure{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:.88rem;color:var(--soft);padding:6px 4px 0}
+.f{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 20px 14px;margin:18px 0}
+.f h3{margin-top:.8em}
+.f .sym{font-size:.93rem;color:var(--soft)}
+.ex{background:#f3f6fa;border:1px dashed #9fb3c8;border-radius:10px;padding:10px 16px;margin:10px 0}
+.ex b:first-child{color:#2b5175}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+details summary{cursor:pointer;padding:12px 0;font-weight:700}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+details .sol{padding-bottom:12px}
+.pill{display:inline-block;background:var(--ac-t);color:var(--ac);border-radius:99px;padding:1px 10px;font-size:.82rem;font-weight:700;margin-right:4px}
+ul{padding-left:1.3em} li{margin:.2em 0}
+.toc{columns:2;column-gap:28px}
+@media(max-width:760px){.toc{columns:1}}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+.calc h3{margin-top:.2em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:6px 0}
+.row label{display:flex;flex-direction:column;font-size:.85rem;color:var(--soft)}
+.row input,.row select{font:inherit;font-size:1rem;padding:6px 8px;border:1px solid #b9b5aa;border-radius:7px;width:130px;background:#fff;color:var(--ink)}
+.out{margin-top:8px;padding:10px 12px;background:var(--ac-t);border-radius:8px;font-weight:700;min-height:1.6em}
+.out span{font-weight:400;color:var(--soft)}
+mjx-container[display="true"]{margin:.6em 0 !important;overflow-x:auto;overflow-y:hidden}
+/* svg */
+svg text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink)}
+svg .l{stroke:var(--ink);fill:none;stroke-width:1.6}
+svg .t{stroke:var(--soft);fill:none;stroke-width:1;stroke-dasharray:4 4}
+svg .a{stroke:var(--ac);fill:none;stroke-width:2.6}
+svg .w{stroke:var(--warm);fill:none;stroke-width:2.2}
+svg .wat{fill:var(--water);stroke:none}
+svg .met{fill:#e7e5df;stroke:var(--ink);stroke-width:1.6}
+svg .acf{fill:var(--ac-t);stroke:var(--ac);stroke-width:1.8}
+svg .sm{font-size:12px}
+svg .md{font-size:14px}
+svg .b{font-weight:700}
+svg .acc{fill:var(--ac)}
+svg .wrm{fill:var(--warm)}
+svg .sft{fill:var(--soft)}
+.small{font-size:.9rem;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Instrumentering og måleteknikk – studiehefte</h1>
+  <p>Oppsummering av kapittel 7–11 (Darre &amp; Skaraas, <i>Automatiseringssystemer 1</i>), formelsamling med tegninger, kalkulatorer og øvingsoppgaver.</p>
+  <nav id="nav">
+    <a href="#start">Start</a>
+    <a href="#kap7">7 Nøyaktighet</a>
+    <a href="#trykk">8 Trykk</a>
+    <a href="#niva">9 Nivå</a>
+    <a href="#temp">10 Temperatur</a>
+    <a href="#flow">11 Gjennomstrømning</a>
+    <a href="#formler">Formelsamling</a>
+    <a href="#kalk">Kalkulatorer</a>
+    <a href="#oving">Øving</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ======================= START ======================= -->
+<section id="start">
+<h2>Slik bruker du heftet</h2>
+<p>Faget er 5 studiepoeng (ca. 140 timer, hvorav 117 er selvstudium). Pensum er kapittel 7–11 i læreboka, pluss noen temaer fra kapittel 5 og 6. Dette heftet er en <b>støtte</b> til boka – sidetallene som står oppgitt viser hvor du leser mer.</p>
+
+<div class="key"><b>Det viktigste å vite om vurderingen</b>
+<ul>
+<li>Innleveringen må ha minst <b>60 % riktig</b> for å bli godkjent, og den må være godkjent for at karakteren på sluttprøven skal gjelde.</li>
+<li>Sluttprøven vurderes A–F. Grenser: A 95 %, B 85 %, C 65 %, D 50 %, E 35 %.</li>
+<li>Hjelpemidler på sluttprøven: <b>kalkulator og formelsamlingen på boklisten</b>. Lærerens egne formler (de som står i fanen <a href="#formler">Formelsamling</a>) står ikke alle i den – lær dem!</li>
+<li>Teorioppgaver skal besvares <b>utfyllende</b>.</li>
+</ul></div>
+
+<h3>Pensum i korte trekk</h3>
+<table>
+<tr><th>Kapittel</th><th>Tema</th><th>Du må kunne</th></tr>
+<tr><td>7</td><td>Målenøyaktighet og kalibrering</td><td>Kalibrering vs. justering, sporbarhet, hysterese, linearitet, range/zero/span, regne utgangssignal (4–20 mA), total målefeil (RSS)</td></tr>
+<tr><td>8</td><td>Trykk</td><td>p = F/A, trykkenheter og omregning, trykkreferanser, d/p-celle, måleelementer</td></tr>
+<tr><td>9</td><td>Nivå</td><td>Hydrostatisk måling (p = ρgh), d/p-celle på lukket tank, boblerør, radar, ultralyd, veiing m.m.</td></tr>
+<tr><td>10</td><td>Temperatur</td><td>°C ↔ K, termoelement, Pt100, 2/3/4-leder, termisk treghet, IR</td></tr>
+<tr><td>11</td><td>Gjennomstrømning</td><td>q = A·v, ṁ = q·ρ, Reynolds tall, Bernoulli, måleskive, magnetisk, vortex, coriolis, ultralyd</td></tr>
+<tr><td>5 og 6</td><td>Selvstudium</td><td>OSI-modellen, signalmodulering, HART, standardsignaler (4–20 mA, 0,2–1 bar)</td></tr>
+</table>
+
+<h3>Mal: slik beskriver du en målemetode på prøven</h3>
+<p>Læreren ber om dette fast oppsett når du skal «tegne og forklare en målemetode». Bruk det hver gang – da får du med alt som gir poeng.</p>
+<div class="card">
+<ol>
+<li><b>Navnet på metoden</b> (f.eks. «hydrostatisk nivåmåling med d/p-celle»).</li>
+<li><b>Instrumenter og komponenter</b> som inngår (transmitter, impulsrør, manifold, måleomformer, kabel …).</li>
+<li><b>Hvor instrumentet er plassert</b> (bunn av tank, i toppen, i røret, før/etter ventil …).</li>
+<li><b>Grunnleggende virkemåte</b> for instrumentet (fysikken: trykk, refleksjon, induksjon …).</li>
+<li><b>Hvordan målemetoden fungerer</b> (fra prosessverdi til 4–20 mA-signal).</li>
+<li><b>Fordeler og ulemper</b> – og om metoden passer i akkurat denne situasjonen.</li>
+</ol>
+<p class="small">Tips: Tegn alltid en enkel skisse med tank/rør, instrumentet og signalet ut. Sett navn på delene i tegningen.</p>
+</div>
+
+<h3>Foreslått studieplan</h3>
+<div class="toc">
+<ol>
+<li>Les kap. 7 og lær 4–20 mA-formelen. Gjør oppgave 1–4 under <a href="#oving">Øving</a>.</li>
+<li>Kap. 8 trykk: enheter, referanser og d/p-cellen.</li>
+<li>Kap. 9 nivå: tegn hver metode selv (åpen tank, lukket tank, boblerør, radar).</li>
+<li>Kap. 10 temperatur: termoelement vs. Pt100 – lag en sammenligningstabell.</li>
+<li>Kap. 11 gjennomstrømning: regn q = A·v og fylletid for tanker.</li>
+<li>Selvstudium kap. 5 og 6: HART og standardsignaler.</li>
+<li>Ta sluttprøven fra 2 BAN 25 (finnes under Øving) med kun kalkulator og formelsamling.</li>
+<li>Gå gjennom det du bommet på – og repeter metodebeskrivelsene.</li>
+</ol>
+</div>
+</section>
+
+<!-- ======================= KAP 7 ======================= -->
+<section id="kap7">
+<h2>Kapittel 7 – Målenøyaktighet og kalibrering</h2>
+<p>Hele kapittelet er pensum. Kjernen: <b>en måling viser aldri den faktiske verdien</b>, bare en tilnærmet verdi. Alle instrumenter har avvik på grunn av toleranser og slitasje.</p>
+
+<h3>Kalibrering og justering (s. 204–207, 219–225)</h3>
+<div class="grid2">
+<div class="card"><h4>Kalibrere = kontrollere</h4>
+<p>Du sammenligner ditt instrument med et <b>referanseinstrument som er ca. 10 ganger mer nøyaktig</b>. Du måler på <b>stigende og fallende</b> verdi (typisk 0, 25, 50, 75 og 100 %). Avvikene dokumenteres i et kalibreringsbevis. Kalibrering endrer <i>ingenting</i> på instrumentet.</p></div>
+<div class="card"><h4>Justere = korrigere</h4>
+<p>Hvis avviket er utenfor instrumentets toleranse, må instrumentet <b>justeres</b> (stille zero og span) slik at målingene kommer innenfor. Etter justering kalibrerer du på nytt for å dokumentere resultatet.</p></div>
+</div>
+
+<div class="key"><b>Sporbarhet (s. 204, 206)</b>Et kalibrert instrument er sporbart når det finnes en <b>ubrutt kjede av kalibreringer</b> – hver med kjent usikkerhet – tilbake til en nasjonal eller internasjonal standard (i Norge: Justervesenet). Referanseinstrumentet ditt må selv være kalibrert mot noe enda bedre, og så videre.</div>
+
+<h3>Begreper for nøyaktighet (s. 208–212)</h3>
+<table>
+<tr><th>Begrep</th><th>Forklaring</th></tr>
+<tr><td>Målenøyaktighet</td><td>Hvor nær den målte verdien er den sanne verdien. Oppgis ofte i % av måleomfanget.</td></tr>
+<tr><td>Oppløsningsevne</td><td>Den minste endringen instrumentet kan vise (f.eks. 1 mm på en tommestokk).</td></tr>
+<tr><td>Repeterbarhet</td><td>Hvor likt instrumentet viser når du måler samme verdi flere ganger under like forhold.</td></tr>
+<tr><td>Hysterese</td><td>Forskjellen i visning for samme inngangsverdi avhengig av om du kommer fra <b>stigende</b> eller <b>fallende</b> side. Skyldes friksjon, slakk og elastisitet.</td></tr>
+<tr><td>Linearitet</td><td>Hvor godt utgangen følger en rett linje mellom nullpunkt og øvre grense.</td></tr>
+<tr><td>Dynamisk nøyaktighet</td><td>Hvor raskt instrumentet følger en endring (termisk treghet, dødtid). Et termometer viser ikke ny temperatur med en gang.</td></tr>
+</table>
+
+<div class="grid2">
+<figure>
+<svg viewBox="0 0 360 250" role="img" aria-label="Hysterese">
+<text x="180" y="20" text-anchor="middle" class="md b">Hysterese</text>
+<line class="l" x1="50" y1="215" x2="335" y2="215"/><line class="l" x1="50" y1="215" x2="50" y2="35"/>
+<polygon points="335,215 327,211 327,219" fill="var(--ink)"/><polygon points="50,35 46,43 54,43" fill="var(--ink)"/>
+<line class="t" x1="60" y1="205" x2="310" y2="50"/>
+<path class="a" d="M60 205 C 140 190, 220 120, 310 50"/>
+<path class="w" d="M60 205 C 120 140, 200 70, 310 50"/>
+<line class="l" x1="185" y1="100" x2="185" y2="148" stroke-dasharray="2 3"/>
+<text x="192" y="128" class="sm">hysteresefeil</text>
+<text x="230" y="150" class="sm acc b">stigende</text>
+<text x="95" y="120" class="sm wrm b">fallende</text>
+<text x="205" y="238" text-anchor="middle" class="sm">Inngang (0–100 %)</text>
+<text x="20" y="125" class="sm" transform="rotate(-90 20 125)" text-anchor="middle">Utgang</text>
+</svg>
+<figcaption>Samme inngang gir ulik utgang avhengig av retning. Derfor kalibreres det både stigende og fallende.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 360 250" role="img" aria-label="Linearitet">
+<text x="180" y="20" text-anchor="middle" class="md b">Linearitet</text>
+<line class="l" x1="50" y1="215" x2="335" y2="215"/><line class="l" x1="50" y1="215" x2="50" y2="35"/>
+<polygon points="335,215 327,211 327,219" fill="var(--ink)"/><polygon points="50,35 46,43 54,43" fill="var(--ink)"/>
+<line class="a" x1="60" y1="205" x2="310" y2="50"/>
+<path class="w" d="M60 192 C 120 170, 150 160, 185 133 S 260 85, 310 50" stroke-dasharray="7 4"/>
+<text x="210" y="70" class="sm acc b">ideell rett linje</text>
+<text x="200" y="140" class="sm wrm b">virkelig kurve</text>
+<text x="205" y="238" text-anchor="middle" class="sm">Inngang</text>
+<text x="20" y="125" class="sm" transform="rotate(-90 20 125)" text-anchor="middle">Utgang</text>
+</svg>
+<figcaption>Linearitetsavvik = hvor mye den virkelige kurven bøyer seg bort fra den rette linjen.</figcaption>
+</figure>
+</div>
+
+<h3>Måleområde, måleomfang – Zero, Span og Range (s. 213–216, fig. 7.15)</h3>
+<p>Dette <b>må</b> du kunne. Læreren og lysbildene bruker denne betydningen av ordene:</p>
+<table>
+<tr><th>Ord</th><th>Betydning</th><th>Eksempel (0–50 bar instrument, stilt inn 15–35 bar)</th></tr>
+<tr><td><b>Range</b></td><td>Største måleomfang instrumentet <i>kan</i> stilles inn på</td><td>0 → 50 bar</td></tr>
+<tr><td><b>Måleområde</b></td><td>Området instrumentet er <i>stilt inn</i> for (fra–til)</td><td>15 → 35 bar</td></tr>
+<tr><td><b>Måleomfang</b></td><td>Størrelsen på måleområdet: øvre − nedre grense</td><td>35 − 15 = 20 bar</td></tr>
+<tr><td><b>Zero</b></td><td>Nedre målegrense (kalibrert nullpunkt) → gir 4 mA</td><td>15 bar</td></tr>
+<tr><td><b>Span</b></td><td>Øvre målegrense → gir 20 mA</td><td>35 bar</td></tr>
+<tr><td><b>Signalomfang</b></td><td>Størrelsen på utgangssignalet</td><td>20 − 4 = 16 mA</td></tr>
+</table>
+<div class="obs"><b>Obs – ordet «span»</b>I lærerens fasit og lysbilder betyr Span <i>øvre målegrense</i> (35 bar). I mange engelske datablad betyr «span» i stedet selve måleomfanget (20 bar). Bruk lærerens betydning på prøven, men vit at begge finnes.</div>
+
+<div class="grid2">
+<figure>
+<svg viewBox="0 0 360 300" role="img" aria-label="Range, zero og span">
+<text x="180" y="20" text-anchor="middle" class="md b">Range, Zero og Span</text>
+<line class="l" x1="70" y1="270" x2="70" y2="40"/><polygon points="70,36 66,45 74,45" fill="var(--ink)"/>
+<text x="62" y="274" text-anchor="end" class="sm">0</text>
+<text x="62" y="54" text-anchor="end" class="sm">50</text>
+<text x="62" y="186" text-anchor="end" class="sm">15</text>
+<text x="62" y="98" text-anchor="end" class="sm">35</text>
+<text x="40" y="34" class="sm">bar</text>
+<line class="t" x1="70" y1="50" x2="330" y2="50"/>
+<line class="t" x1="70" y1="270" x2="330" y2="270"/>
+<rect x="72" y="94" width="258" height="88" class="acf"/>
+<line class="l" x1="72" y1="182" x2="330" y2="182"/><line class="l" x1="72" y1="94" x2="330" y2="94"/>
+<text x="325" y="88" text-anchor="end" class="sm b">Span = øvre grense (35 bar → 20 mA)</text>
+<text x="325" y="198" text-anchor="end" class="sm b">Zero = nedre grense (15 bar → 4 mA)</text>
+<text x="200" y="135" text-anchor="middle" class="sm acc b">Måleområde 15–35 bar</text>
+<text x="200" y="152" text-anchor="middle" class="sm acc">Måleomfang = 20 bar</text>
+<line class="w" x1="100" y1="52" x2="100" y2="268"/>
+<polygon points="100,52 96,61 104,61" class="wrm"/><polygon points="100,268 96,259 104,259" class="wrm"/>
+<text x="108" y="235" class="sm wrm b">Range 0–50 bar</text>
+</svg>
+<figcaption>Instrumentet kan måle 0–50 bar (range), men er stilt inn på 15–35 bar.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 360 300" role="img" aria-label="4-20 mA graf">
+<text x="180" y="20" text-anchor="middle" class="md b">Inngang → utgang (4–20 mA)</text>
+<line class="l" x1="50" y1="250" x2="340" y2="250"/><line class="l" x1="50" y1="250" x2="50" y2="35"/>
+<polygon points="340,250 332,246 332,254" fill="var(--ink)"/><polygon points="50,35 46,43 54,43" fill="var(--ink)"/>
+<line class="a" x1="70" y1="225" x2="310" y2="60"/>
+<line class="t" x1="50" y1="225" x2="70" y2="225"/><line class="t" x1="70" y1="225" x2="70" y2="250"/>
+<line class="t" x1="50" y1="60" x2="310" y2="60"/><line class="t" x1="310" y1="60" x2="310" y2="250"/>
+<line class="t" x1="50" y1="117" x2="226" y2="117"/><line class="t" x1="226" y1="117" x2="226" y2="250"/>
+<circle cx="226" cy="117" r="5" class="wrm"/>
+<text x="44" y="229" text-anchor="end" class="sm">4</text>
+<text x="44" y="64" text-anchor="end" class="sm">20</text>
+<text x="44" y="121" text-anchor="end" class="sm wrm b">14,4</text>
+<text x="70" y="267" text-anchor="middle" class="sm">15</text>
+<text x="226" y="267" text-anchor="middle" class="sm wrm b">28</text>
+<text x="310" y="267" text-anchor="middle" class="sm">35</text>
+<text x="195" y="290" text-anchor="middle" class="sm">Trykk (bar)</text>
+<text x="18" y="145" class="sm" transform="rotate(-90 18 145)" text-anchor="middle">Utgang (mA)</text>
+<text x="235" y="110" class="sm wrm">28 bar → 14,4 mA</text>
+</svg>
+<figcaption>Utgangen er en rett linje. Formelen under finner et hvilket som helst punkt på linjen.</figcaption>
+</figure>
+</div>
+
+<div class="f">
+<h3>Utgangssignal fra måleomformer (ikke i boka!)</h3>
+\[ \text{Utgangssignal} = \frac{\text{Signalomfang}}{\text{Måleomfang}}\cdot(\text{Målt verdi} - \text{Målenullpunkt}) + \text{Signalnullpunkt} \]
+<div class="ex"><b>Eksempel (fra sluttprøven 2 BAN 25)</b>
+Instrument stilt inn 15–35 bar, utgang 4–20 mA. Trykket er 28 bar.
+\[ I = \frac{16\ \text{mA}}{20\ \text{bar}}\cdot(28-15)\ \text{bar} + 4\ \text{mA} = 0{,}8\cdot 13 + 4 = 14{,}4\ \text{mA} \]
+</div>
+</div>
+
+<h3>Total målefeil – root-sum-square (s. 217–219)</h3>
+<p>En målesløyfe har flere komponenter som hver har sin feil (transmitter, kort i PLS, skjerm …). Feilene er uavhengige og trekker ikke alltid samme vei, så vi legger dem ikke rett sammen. Vi bruker RSS:</p>
+\[ e_{tot} = \sqrt{e_1^2 + e_2^2 + e_3^2 + \dots} \]
+<div class="ex"><b>Eksempel</b> Transmitter ±0,1 %, analog inngang ±0,2 %, skjerm ±0,05 %.
+\[ e_{tot}=\sqrt{0{,}1^2+0{,}2^2+0{,}05^2}=\sqrt{0{,}0525}=\pm0{,}23\ \% \]
+(Lagt rett sammen ville det blitt 0,35 % – altfor pessimistisk.)</div>
+
+<h3>Dokumentasjon av kalibrering</h3>
+<p>Avviket regnes i prosent av signalomfanget (16 mA). Eksempel fra lysbildene: ved 0 % skal utgangen være 4,000 mA, men instrumentet viser 3,950 mA.</p>
+\[ \text{Avvik} = \frac{3{,}950-4{,}000}{16}\cdot 100\ \% = -0{,}3125\ \% \]
+
+<h3>Standardsignaler og HART (selvstudium kap. 5 og 6)</h3>
+<div class="grid2">
+<div class="card"><h4>Standardsignaler (fig. 6.23, s. 189)</h4>
+<ul><li><b>4–20 mA</b> strøm – det vanligste</li><li><b>0,2–1 bar</b> pneumatisk</li><li>1–5 V og 0(2)–10 V</li></ul>
+<p>Signalene starter <b>ikke på 0</b> («levende null»): da ser systemet forskjell på 0 % måling og brudd på kabel eller luftrør (0 mA = feil).</p></div>
+<div class="card"><h4>HART</h4>
+<p>Highway Addressable Remote Transducer, utviklet av Rosemount på 80-tallet. Et digitalt signal legges <b>oppå</b> det analoge 4–20 mA-signalet (signalmodulering/FSK): <b>1200 Hz = 1</b> og <b>2200 Hz = 0</b>. Det analoge signalet påvirkes ikke, og du kan lese/stille instrumentet med en HART-kommunikator.</p></div>
+</div>
+<p><b>OSI-modellen (s. 155):</b> 7 lag for datakommunikasjon – fysisk, datalink, nettverk, transport, sesjon, presentasjon, applikasjon. <b>Historikk:</b> «automasjon» (Ford, 1946), releestyring, første PLS Modicon 084 (1968, Dick Morley, for GM).</p>
+</section>
+
+<!-- ======================= TRYKK ======================= -->
+<section id="trykk">
+<h2>Kapittel 8 – Måle trykk</h2>
+<p>Hele kapittelet er pensum. Du skal kunne beregne trykk, regne om enheter, forklare d/p-cellen og vurdere målemetoder.</p>
+
+<div class="f">
+<h3>Trykk er kraft per areal</h3>
+<div class="grid2">
+<div>
+\[ p = \frac{F}{A} \qquad F = p\cdot A \qquad p=\rho g h \]
+<p class="sym">p = trykk (Pa = N/m²) · F = kraft (N) · A = areal (m²) · ρ = tetthet (kg/m³) · g = 9,81 m/s² · h = høyde (m)</p>
+<p>1 N på 1 m² = 1 Pa. Samme kraft på 1 mm² = 1 MPa = 10 bar.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 300 200" role="img" aria-label="Kraft på stempel">
+<rect x="90" y="60" width="120" height="120" class="met"/>
+<rect x="96" y="100" width="108" height="76" class="wat"/>
+<rect x="96" y="84" width="108" height="16" fill="#9aa0aa" stroke="var(--ink)"/>
+<line class="w" x1="150" y1="20" x2="150" y2="78"/><polygon points="150,82 145,72 155,72" class="wrm"/>
+<text x="160" y="40" class="md wrm b">F</text>
+<text x="150" y="145" text-anchor="middle" class="md b">p</text>
+<line class="l" x1="96" y1="192" x2="204" y2="192"/><text x="150" y="188" text-anchor="middle" class="sm">A</text>
+<text x="225" y="94" class="sm">stempel</text>
+</svg>
+</figure>
+</div>
+<div class="ex"><b>Eksempel</b> 10 bar virker på et stempel med d = 50 mm. Hvor stor er kraften?
+\[ A=\frac{\pi\cdot0{,}05^2}{4}=1{,}963\cdot10^{-3}\ \text{m}^2 \qquad F=p\cdot A=10^6\ \text{Pa}\cdot1{,}963\cdot10^{-3}\ \text{m}^2=1963\ \text{N} \]</div>
+</div>
+
+<h3>Trykkenheter (s. 236–238, tabell 8.14)</h3>
+<table>
+<tr><th>Enhet</th><th>= Pa</th><th>= bar</th></tr>
+<tr><td>1 Pa (N/m²)</td><td>1</td><td>10⁻⁵</td></tr>
+<tr><td>1 bar</td><td>100 000 (=100 kPa)</td><td>1</td></tr>
+<tr><td>1 at (kp/cm²)</td><td>98 066,5</td><td>0,981</td></tr>
+<tr><td>1 atm (standard atmosfære)</td><td>101 325</td><td>1,013</td></tr>
+<tr><td>1 mmHg (torr)</td><td>133,3</td><td>1,333·10⁻³</td></tr>
+<tr><td>1 psi</td><td>6 895</td><td>0,0689 (1 bar ≈ 14,5 psi)</td></tr>
+<tr><td>1 mm vannsøyle</td><td>9,81</td><td>9,81·10⁻⁵</td></tr>
+</table>
+<div class="obs"><b>Obs – skrivefeil i studieveiledningen</b>Der står det «1 bar = 100 000 kPa». Riktig er <b>1 bar = 100 000 Pa = 100 kPa</b>. For oss er 1 at ≈ 1 bar nøyaktig nok.</div>
+
+<h3>Trykkreferanser (fig. 8.15, s. 238)</h3>
+<div class="grid2">
+<figure>
+<svg viewBox="0 0 360 260" role="img" aria-label="Trykkreferanser">
+<line class="l" x1="30" y1="230" x2="340" y2="230"/>
+<text x="335" y="248" text-anchor="end" class="sm">Absolutt vakuum (0 bara)</text>
+<line class="l" x1="30" y1="150" x2="340" y2="150" stroke-dasharray="8 4"/>
+<text x="335" y="143" text-anchor="end" class="sm b">Atmosfæretrykk ≈ 1,013 bara = 0 baro</text>
+<line class="a" x1="70" y1="230" x2="70" y2="45"/><polygon points="70,40 65,50 75,50" class="acc"/>
+<text x="78" y="60" class="sm acc b">Absolutt</text><text x="78" y="74" class="sm acc">(bara)</text>
+<line class="w" x1="150" y1="150" x2="150" y2="70"/><polygon points="150,65 145,75 155,75" class="wrm"/>
+<text x="158" y="86" class="sm wrm b">Overtrykk</text><text x="158" y="100" class="sm wrm">(baro / barg)</text>
+<line class="l" x1="230" y1="150" x2="230" y2="208"/><polygon points="230,213 225,203 235,203" fill="var(--ink)"/>
+<text x="238" y="192" class="sm b">Undertrykk</text>
+<line class="l" x1="300" y1="60" x2="300" y2="115"/><line class="l" x1="290" y1="60" x2="310" y2="60"/><line class="l" x1="290" y1="115" x2="310" y2="115"/>
+<text x="290" y="52" text-anchor="end" class="sm">p₁</text><text x="290" y="128" text-anchor="end" class="sm">p₂</text>
+<text x="310" y="92" class="sm b" text-anchor="end" dx="-14">Δp</text>
+</svg>
+<figcaption>bara = absolutt trykk (fra vakuum) · baro/barg = overtrykk (fra atmosfæren) · Δp = differansetrykk.</figcaption>
+</figure>
+<div>
+\[ p_{abs} = p_{over} + p_{atm} \qquad \Delta p = p_1 - p_2 \]
+<div class="ex"><b>Eksempel</b> Et manometer viser 3 baro. Absolutt trykk = 3 + 1,013 ≈ 4,01 bara.</div>
+</div>
+</div>
+
+<h3>Måleelementer</h3>
+<table>
+<tr><th>Element</th><th>Virkemåte</th><th>Typisk bruk</th></tr>
+<tr><td>Bourdonrør</td><td>Bøyd, flatt rør (C-form) som retter seg ut når trykket øker; bevegelsen driver en viser.</td><td>Lokale manometre</td></tr>
+<tr><td>Membran</td><td>Tynn plate som bøyer seg med trykket.</td><td>Lave trykk, aggressive medier, isolasjon i d/p-celler</td></tr>
+<tr><td>Belg</td><td>Trekkspill-formet element som strekker seg.</td><td>Lave trykk, pressostater</td></tr>
+<tr><td>Kapasitiv</td><td>Membran mellom to kondensatorplater. Avstanden l endres → kapasitansen endres: \(C=\varepsilon\frac{A}{l}\)</td><td>Moderne transmittere, d/p-celler</td></tr>
+<tr><td>Strekklapp</td><td>Tynn leder som får større resistans når den strekkes (\(R=\rho l/A\)). Måles i Wheatstone-bro.</td><td>Trykkgivere, veieceller</td></tr>
+</table>
+
+<h3>D/p-cellen (differansetrykkcelle)</h3>
+<div class="grid2">
+<figure>
+<svg viewBox="0 0 360 260" role="img" aria-label="d/p-celle">
+<text x="180" y="22" text-anchor="middle" class="md b">D/p-celle</text>
+<rect x="110" y="50" width="140" height="130" rx="10" class="met"/>
+<rect x="125" y="65" width="47" height="100" class="wat"/><rect x="188" y="65" width="47" height="100" class="wat"/>
+<path class="a" d="M180 62 C 172 90, 172 135, 180 168" stroke-width="3.5"/>
+<text x="148" y="120" text-anchor="middle" class="md b">+</text><text x="212" y="120" text-anchor="middle" class="md b">−</text>
+<line class="l" x1="40" y1="115" x2="110" y2="115"/><line class="l" x1="250" y1="115" x2="320" y2="115"/>
+<polygon points="105,115 95,110 95,120" fill="var(--ink)"/><polygon points="255,115 265,110 265,120" fill="var(--ink)"/>
+<text x="40" y="105" class="sm b">HP (p₁)</text><text x="320" y="105" text-anchor="end" class="sm b">LP (p₂)</text>
+<rect x="150" y="180" width="60" height="26" class="met"/>
+<line class="l" x1="180" y1="206" x2="180" y2="232"/>
+<text x="180" y="250" text-anchor="middle" class="sm">Måleomformer → 4–20 mA</text>
+<text x="252" y="70" class="sm acc b">målemembran</text>
+<text x="180" y="45" text-anchor="middle" class="sm sft">silikonolje</text>
+</svg>
+<figcaption>Trykket på høytrykkssiden (HP) og lavtrykkssiden (LP) virker mot hver sin side av membranen. Membranen beveger seg med Δp = p₁ − p₂.</figcaption>
+</figure>
+<div>
+<p><b>Oppbygning:</b> To kamre fylt med silikonolje, skilt av en målemembran. Ytterst sitter isolasjonsmembraner som tåler prosessmediet. Bevegelsen av målemembranen måles som endring i kapasitans (eller resistans) og gjøres om til 4–20 mA.</p>
+<p><b>Brukes til:</b></p>
+<ul><li><b>Trykk</b> (LP-siden åpen mot atmosfæren gir overtrykk)</li><li><b>Nivå</b> i åpne og lukkede tanker</li><li><b>Gjennomstrømning</b> over måleskive, venturi, pitotrør</li><li>Trykkfall over filter eller ventil (f.eks. for å hindre flashing)</li></ul>
+<p><b>Manifold (3-ventils):</b> HP-ventil, LP-ventil og utjevningsventil. Ved idriftsetting: utjevning åpen → åpne HP → steng utjevning → åpne LP. Da blir cellen aldri utsatt for fullt trykk på bare én side.</p>
+<p><b>Static pressure effect:</b> Høyt statisk trykk på begge sider kan gi en liten nullpunktforskyvning. Står i databladet.</p>
+</div>
+</div>
+
+<h3>Pressostater og annet</h3>
+<ul>
+<li><b>Pressostat</b> = trykkbryter. Gir av/på-signal ved et settpunkt, med en hysterese (dødbånd) så den ikke «klaprer».</li>
+<li><b>2 av 3 (2oo3)</b>: tre pressostater der minst to må løse ut før anlegget stoppes. Gir både sikkerhet og færre falske stopp.</li>
+<li><b>Programmerbare instrumenter / HART</b>: range, demping og enhet stilles digitalt.</li>
+<li><b>Montasje</b>: feltskap, impulsrør med fall, dempere mot pulsering, sifong ved damp.</li>
+<li><b>Instrumentdata i datablad:</b> oppløsning, hysterese, linearitet, static pressure effect, stabilitet, temperatureffekt og maks last (R<sub>maks</sub> i sløyfen).</li>
+</ul>
+</section>
+
+<!-- ======================= NIVÅ ======================= -->
+<section id="niva">
+<h2>Kapittel 9 – Måle nivå</h2>
+<p>Nivå kan måles <b>kontinuerlig</b> (hele tiden, gir 4–20 mA) eller som <b>grenseverdi</b> (av/på ved høyt eller lavt nivå). Velg metode ut fra medium, tank (åpen/lukket), trykk, temperatur, skum, damp og nøyaktighetskrav.</p>
+
+<h3>Hydrostatisk nivåmåling</h3>
+<p>Væsken over måleren gir et trykk: \(p=\rho g h\). Kjenner vi tettheten ρ, kan vi regne ut nivået: \(h = \frac{p}{\rho g}\). <b>Ulempe:</b> endres tettheten (temperatur, blanding), blir nivået feil.</p>
+<div class="grid2">
+<figure>
+<svg viewBox="0 0 320 270" role="img" aria-label="Åpen tank med trykktransmitter">
+<text x="160" y="20" text-anchor="middle" class="md b">Åpen tank</text>
+<path class="l" d="M60 40 V230 H220 V40"/>
+<rect x="62" y="100" width="156" height="128" class="wat"/>
+<line x1="62" y1="100" x2="218" y2="100" stroke="var(--water-s)" stroke-width="2"/>
+<line class="l" x1="220" y1="215" x2="250" y2="215"/>
+<rect x="250" y="198" width="40" height="34" rx="5" class="acf"/><text x="270" y="220" text-anchor="middle" class="sm b">PT</text>
+<line class="w" x1="40" y1="102" x2="40" y2="213"/><polygon points="40,100 36,110 44,110" class="wrm"/><polygon points="40,215 36,205 44,205" class="wrm"/>
+<text x="30" y="162" text-anchor="end" class="md wrm b">h</text>
+<line class="t" x1="40" y1="215" x2="220" y2="215"/>
+<text x="140" y="165" text-anchor="middle" class="sm">ρ</text>
+<text x="270" y="250" text-anchor="middle" class="sm">p = ρgh</text>
+<text x="140" y="90" text-anchor="middle" class="sm sft">p<tspan dy="3" font-size="9">atm</tspan></text>
+</svg>
+<figcaption>Trykktransmitteren (PT) i bunnen måler overtrykk. Nivået regnes fra senteret på målepunktet.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 340 270" role="img" aria-label="Lukket tank med d/p-celle">
+<text x="170" y="20" text-anchor="middle" class="md b">Lukket tank (trykksatt)</text>
+<rect x="60" y="40" width="160" height="190" rx="12" class="l"/>
+<rect x="62" y="110" width="156" height="118" class="wat"/>
+<line x1="62" y1="110" x2="218" y2="110" stroke="var(--water-s)" stroke-width="2"/>
+<text x="140" y="80" text-anchor="middle" class="sm sft">gasstrykk p<tspan dy="3" font-size="9">g</tspan></text>
+<line class="l" x1="220" y1="210" x2="262" y2="210"/>
+<line class="l" x1="220" y1="58" x2="300" y2="58"/><line class="l" x1="300" y1="58" x2="300" y2="185"/>
+<rect x="255" y="185" width="56" height="40" rx="6" class="acf"/><text x="283" y="210" text-anchor="middle" class="sm b">d/p</text>
+<text x="244" y="204" class="sm b">HP</text><text x="306" y="178" class="sm b">LP</text>
+<line class="w" x1="40" y1="112" x2="40" y2="208"/><polygon points="40,110 36,120 44,120" class="wrm"/><polygon points="40,210 36,200 44,200" class="wrm"/>
+<text x="30" y="166" text-anchor="end" class="md wrm b">h</text>
+<text x="170" y="252" text-anchor="middle" class="sm">Δp = p<tspan dy="3" font-size="9">HP</tspan><tspan dy="-3"> − p</tspan><tspan dy="3" font-size="9">LP</tspan><tspan dy="-3"> = ρgh</tspan></text>
+</svg>
+<figcaption>HP-siden kobles i bunnen, LP-siden i toppen. Gasstrykket virker på begge sider og trekkes fra.</figcaption>
+</figure>
+</div>
+\[ h=\frac{p_h-p_l}{\rho g} \]
+<div class="ex"><b>Eksempel (fra web-timen)</b> Sjøvann ρ = 1025 kg/m³, nivå 2,5 m: \(p=1025\cdot9{,}81\cdot2{,}5=25\,140\ \text{Pa}=25{,}14\ \text{kPa}\).
+Væske med ρ = 1250 kg/m³ og h = 3,5 m: \(p=1250\cdot9{,}81\cdot3{,}5=42{,}92\ \text{kPa}\).</div>
+<ul>
+<li><b>Tørt referanseben:</b> LP-røret er fylt med gass. Kondens i røret gir feil – må dreneres.</li>
+<li><b>Vått referanseben:</b> LP-røret er fylt med væske (f.eks. ved damp). Gir et konstant mottrykk som kompenseres ved å forskyve nullpunktet (undertrykk/«suppression/elevation»).</li>
+<li><b>Remote seal</b> (fjernmembran med kapillarrør): når mediet er varmt, aggressivt, tyktflytende eller kan størkne. Instrumentet holdes unna prosessen.</li>
+<li><b>Nedsenkbar trykktransmitter</b>: senkes ned i brønner, pumpegroper og magasiner. Referanse til atmosfæren går gjennom et rør i kabelen (IP68).</li>
+</ul>
+
+<h3>Boblerør (indirekte hydrostatisk)</h3>
+<div class="grid2">
+<figure>
+<svg viewBox="0 0 320 260" role="img" aria-label="Boblerør">
+<text x="160" y="20" text-anchor="middle" class="md b">Boblerør</text>
+<path class="l" d="M60 40 V230 H240 V40"/>
+<rect x="62" y="100" width="176" height="128" class="wat"/>
+<line class="l" x1="150" y1="60" x2="150" y2="215" stroke-width="3"/>
+<circle cx="146" cy="205" r="4" fill="#fff" stroke="var(--water-s)"/><circle cx="155" cy="190" r="3.5" fill="#fff" stroke="var(--water-s)"/><circle cx="148" cy="170" r="3" fill="#fff" stroke="var(--water-s)"/><circle cx="154" cy="145" r="3" fill="#fff" stroke="var(--water-s)"/>
+<line class="l" x1="150" y1="60" x2="290" y2="60"/>
+<rect x="190" y="48" width="34" height="24" rx="4" class="met"/><text x="207" y="44" text-anchor="middle" class="sm">regulator</text>
+<circle cx="260" cy="60" r="14" class="acf"/><text x="260" y="64" text-anchor="middle" class="sm b">PT</text>
+<text x="300" y="64" class="sm">luft inn</text>
+<line class="w" x1="40" y1="102" x2="40" y2="213"/><polygon points="40,100 36,110 44,110" class="wrm"/><polygon points="40,215 36,205 44,205" class="wrm"/>
+<text x="30" y="162" text-anchor="end" class="md wrm b">h</text>
+</svg>
+<figcaption>Luft presses ut av røret. Trykket som trengs for å presse ut boblene = væsketrykket ρgh ved rørenden.</figcaption>
+</figure>
+<div>
+<p><b>Fordeler:</b> instrumentet er ikke i kontakt med væsken – fint for slam, aggressive og forurensede medier. Enkelt og billig.</p>
+<p><b>Ulemper:</b> bruker luft hele tiden, avhengig av tetthet, røret kan gro igjen.</p>
+<h4>Fortrengningsmåler (oppdrift)</h4>
+<p>Et legeme henger i væsken. Oppdriften (Arkimedes: \(F=\rho g V_{fortrengt}\)) øker med nivået, og kraften måles. Brukes også til å måle <b>skilleflate</b> mellom to væsker (f.eks. olje/vann i separator).</p>
+</div>
+</div>
+
+<h3>Ultralyd og radar (refleksjon)</h3>
+<div class="grid2">
+<figure>
+<svg viewBox="0 0 320 270" role="img" aria-label="Radar eller ultralyd nivåmåling">
+<text x="160" y="20" text-anchor="middle" class="md b">Radar / ultralyd</text>
+<path class="l" d="M60 50 V240 H220 V50 Z"/>
+<rect x="62" y="140" width="156" height="98" class="wat"/>
+<line x1="62" y1="140" x2="218" y2="140" stroke="var(--water-s)" stroke-width="2"/>
+<rect x="122" y="30" width="36" height="26" rx="4" class="acf"/><text x="140" y="48" text-anchor="middle" class="sm b">LT</text>
+<path class="a" d="M128 60 L110 136 M152 60 L170 136" stroke-width="1.6"/>
+<path class="w" d="M140 60 V134" stroke-dasharray="5 4"/><polygon points="140,138 136,129 144,129" class="wrm"/>
+<text x="148" y="100" class="md wrm b">a</text>
+<line class="l" x1="250" y1="56" x2="250" y2="238"/><polygon points="250,52 246,61 254,61" fill="var(--ink)"/><polygon points="250,242 246,233 254,233" fill="var(--ink)"/>
+<text x="258" y="150" class="md b">H</text>
+<line class="l" x1="40" y1="142" x2="40" y2="236"/><polygon points="40,140 36,149 44,149" fill="var(--ink)"/><polygon points="40,240 36,231 44,231" fill="var(--ink)"/>
+<text x="30" y="194" text-anchor="end" class="md b">h</text>
+<text x="160" y="262" text-anchor="middle" class="sm">h = H − a,  a = v·t / 2</text>
+</svg>
+<figcaption>Signalet går ned, reflekteres fra overflaten og kommer tilbake. Tiden t er tur–retur, derfor deles på 2.</figcaption>
+</figure>
+<div>
+<table>
+<tr><th></th><th>Ultralyd</th><th>Radar</th></tr>
+<tr><td>Signal</td><td>Lyd (trenger luft/gass)</td><td>Mikrobølger (elektromagnetisk)</td></tr>
+<tr><td>Påvirkes av</td><td>Temperatur (lydhastighet), damp, skum, støv, trykk</td><td>Lite påvirket av temp., trykk og damp. Skum og lav ε kan gi svakt ekko</td></tr>
+<tr><td>Fordeler</td><td>Berøringsfri, rimelig</td><td>Berøringsfri, nøyaktig, robust</td></tr>
+<tr><td>Ulemper</td><td>Dødsone nær giveren, ikke for vakuum</td><td>Dyrere</td></tr>
+</table>
+<p><b>Guided radar (bølgeleder):</b> pulsen følger en stav eller wire ned i tanken – godt ved skum, turbulens, trange tanker og skilleflater. <b>Radar i åpne renner</b> brukes i vann- og avløpsanlegg.</p>
+</div>
+</div>
+<div class="ex"><b>Eksempel</b> Radar i en 6 m høy tank. Signalet bruker 26,7 ns tur–retur. \(a=\frac{3\cdot10^8\cdot26{,}7\cdot10^{-9}}{2}=4{,}0\ \text{m}\), så \(h=6-4=2{,}0\ \text{m}\).</div>
+
+<h3>Andre nivåmetoder</h3>
+<table>
+<tr><th>Metode</th><th>Virkemåte</th><th>Fordeler</th><th>Ulemper</th></tr>
+<tr><td>Kapasitiv</td><td>En stav og tankveggen danner en kondensator. Væsken har annen ε enn luft, så \(C=\varepsilon A/l\) endres med nivået.</td><td>Ingen bevegelige deler, også pulver</td><td>Avhengig av mediets ε, belegg på staven gir feil</td></tr>
+<tr><td>Veiing</td><td>Tanken står på veieceller (strekklapper). Måler <b>masse</b>.</td><td>Uavhengig av tetthet, skum, form på tank</td><td>Rør og tilkoblinger kan «bære» vekt, vind, dyrt</td></tr>
+<tr><td>Flottørbryter</td><td>Flottør med magnet slår en reed-bryter av/på.</td><td>Enkel, billig, grenseverdi/alarm</td><td>Bevegelige deler, kan sette seg fast</td></tr>
+<tr><td>Vibrasjon/resonans (stemmegaffel)</td><td>Gaffelen vibrerer på egenfrekvens; i væske endres frekvensen.</td><td>Robust grenseverdi, også i Ex-område</td><td>Kun av/på</td></tr>
+<tr><td>Radioaktiv</td><td>Stråling gjennom tankveggen dempes av mediet.</td><td>Helt berøringsfri, ekstreme prosesser</td><td>Strålevern, strenge krav, dyrt</td></tr>
+</table>
+</section>
+
+<!-- ======================= TEMP ======================= -->
+<section id="temp">
+<h2>Kapittel 10 – Måle temperatur</h2>
+<p>Temperatur er et mål på hvor mye (bevegelses)energi det er i et stoff. Ved måling er det ikke bare <i>verdien</i> som er viktig, men også <i>hvor fort</i> den endrer seg.</p>
+
+<h3>Temperaturskalaer (tabell 10.2)</h3>
+<div class="grid2">
+<div>
+\[ T_{K} = t_{°C} + 273{,}15 \approx t_{°C}+273 \qquad t_{°F}=1{,}8\cdot t_{°C}+32 \]
+<ul><li>0 K = det absolutte nullpunktet (−273,15 °C)</li><li>0 °C = 273 K (vann fryser)</li><li>100 °C = 373 K (vann koker ved 1 atm)</li><li>En endring på 1 °C = en endring på 1 K</li></ul>
+<div class="ex"><b>Eksempel</b> 125 °C = 125 + 273 = 398 K. 250 K = 250 − 273 = −23 °C.</div>
+</div>
+<div class="card"><h4>Selvstudium i kapittelet</h4>
+<ul><li>Varmegjennomgang (s. 283)</li><li>Aggregattilstander (s. 284)</li><li>Termisk treghet (s. 285)</li><li>Dødtid (s. 288)</li><li>Tre- og firelederkobling (s. 298–299)</li><li>Automatisk temperaturkorrigering (s. 303)</li></ul></div>
+</div>
+
+<h3>Termisk treghet og beskyttelsesrør</h3>
+<p>Følerelementet sitter som regel i et <b>beskyttelsesrør (lomme)</b> som beskytter mot trykk, korrosjon og gjør at føleren kan byttes uten å stoppe prosessen. Men lommen gjør målingen <b>tregere</b>. <b>Dødtid</b> er tiden fra en endring skjer til målingen begynner å reagere. <b>Tidskonstanten τ</b> er tiden det tar å nå 63 % av endringen.</p>
+
+<h3>Termoelement</h3>
+<div class="grid2">
+<figure>
+<svg viewBox="0 0 340 220" role="img" aria-label="Termoelement">
+<text x="170" y="20" text-anchor="middle" class="md b">Termoelement</text>
+<circle cx="50" cy="110" r="7" class="wrm"/>
+<path d="M50 110 L120 70 H230" stroke="var(--ac)" stroke-width="3" fill="none"/>
+<path d="M50 110 L120 150 H230" stroke="var(--warm)" stroke-width="3" fill="none"/>
+<text x="150" y="62" class="sm acc b">metall A (f.eks. NiCr)</text>
+<text x="150" y="170" class="sm wrm b">metall B (f.eks. NiAl)</text>
+<text x="50" y="140" text-anchor="middle" class="sm b">T₁</text><text x="50" y="155" text-anchor="middle" class="sm">varmt punkt</text>
+<rect x="230" y="60" width="16" height="100" class="met"/>
+<text x="238" y="182" text-anchor="middle" class="sm b">T₂</text><text x="238" y="196" text-anchor="middle" class="sm">kaldt punkt</text>
+<line class="l" x1="246" y1="70" x2="290" y2="70"/><line class="l" x1="246" y1="150" x2="290" y2="150"/>
+<circle cx="290" cy="110" r="22" class="acf"/><text x="290" y="115" text-anchor="middle" class="md b">U</text>
+<line class="l" x1="290" y1="70" x2="290" y2="88"/><line class="l" x1="290" y1="132" x2="290" y2="150"/>
+</svg>
+<figcaption>To ulike metaller sveiset sammen gir en spenning U når T₁ ≠ T₂ (Seebeck-effekten). T₁ = T₂ gir U = 0 V.</figcaption>
+</figure>
+<div>
+<ul>
+<li>Spenningen er liten, noen få µV per °C (type K ca. 41 µV/°C).</li>
+<li>Måler <b>forskjellen</b> mellom varmt og kaldt punkt. Måleomformeren måler temperaturen ved kaldt punkt og <b>kompenserer</b> (kaldpunktkompensering).</li>
+<li><b>Kompensasjonskabel</b> må brukes fra termoelementet til måleomformeren – den har samme termoelektriske egenskaper. Vanlig kobberkabel gir et nytt «termoelement» og feil måling. Kablene har egne fargekoder, og polariteten må være riktig.</li>
+<li>Vanlige typer: <b>K</b> (NiCr–NiAl), <b>J</b> (Fe–CuNi), <b>T</b> (Cu–CuNi), <b>S</b> (PtRh–Pt for svært høye temp.). Spenningen leses fra tabell.</li>
+</ul>
+<p><b>Fordeler:</b> tåler høye temperaturer, robust, rask, billig. <b>Ulemper:</b> lavere nøyaktighet enn Pt100, liten spenning (støyfølsom), krever kompensasjonskabel og kaldpunktkompensering.</p>
+</div>
+</div>
+
+<h3>Resistanstermometer – Pt100</h3>
+<div class="grid2">
+<div>
+<p>Platina øker resistansen når temperaturen øker. Pt100 har <b>100 Ω ved 0 °C</b>.</p>
+\[ R_T = R_0(1+\alpha t) \qquad \alpha = 0{,}00385\ \tfrac{1}{°\text{C}} \]
+<p class="sym">R₀ = 100 Ω (Pt100) · α = temperaturkoeffisient · t = temperatur i °C</p>
+<div class="ex"><b>Eksempel</b> t = 100 °C: \(R=100(1+0{,}00385\cdot100)=138{,}5\ \Omega\).
+Motsatt: R = 119,25 Ω gir \(t=\frac{R/R_0-1}{\alpha}=\frac{0{,}1925}{0{,}00385}=50\ °\text{C}\).</div>
+<p>Mer nøyaktig: \(R_t=R_0(1+\alpha t+\beta t^2)\). (Læreren oppgir β = 0,58·10⁻⁶; i standarden er β negativ, −5,775·10⁻⁷. Bruk den enkle formelen med mindre oppgaven sier noe annet.)</p>
+</div>
+<figure>
+<svg viewBox="0 0 340 300" role="img" aria-label="2-leder og 3-leder kobling">
+<text x="170" y="20" text-anchor="middle" class="md b">2-leder og 3-leder</text>
+<text x="20" y="50" class="sm b">2-leder</text>
+<rect x="30" y="70" width="22" height="60" class="acf"/><text x="41" y="146" text-anchor="middle" class="sm b">Pt100</text>
+<line class="l" x1="41" y1="70" x2="41" y2="60"/><line class="l" x1="41" y1="60" x2="280" y2="60"/>
+<line class="l" x1="41" y1="130" x2="41" y2="160"/><line class="l" x1="41" y1="160" x2="280" y2="160"/>
+<rect x="140" y="53" width="40" height="14" class="met"/><text x="160" y="48" text-anchor="middle" class="sm wrm">R<tspan dy="3" font-size="9">L</tspan></text>
+<rect x="140" y="153" width="40" height="14" class="met"/><text x="160" y="183" text-anchor="middle" class="sm wrm">R<tspan dy="3" font-size="9">L</tspan></text>
+<rect x="280" y="50" width="40" height="120" rx="6" class="met"/><text x="300" y="115" text-anchor="middle" class="sm b">TT</text>
+<text x="20" y="215" class="sm b">3-leder</text>
+<rect x="30" y="225" width="22" height="50" class="acf"/>
+<line class="l" x1="41" y1="225" x2="41" y2="220"/><line class="l" x1="41" y1="220" x2="280" y2="220"/>
+<line class="l" x1="41" y1="275" x2="41" y2="290"/><line class="l" x1="41" y1="290" x2="280" y2="290"/>
+<line class="l" x1="41" y1="282" x2="280" y2="270" stroke="var(--ac)"/>
+<rect x="280" y="212" width="40" height="86" rx="6" class="met"/><text x="300" y="260" text-anchor="middle" class="sm b">TT</text>
+<text x="160" y="252" text-anchor="middle" class="sm acc">3. leder måler R<tspan dy="3" font-size="9">L</tspan></text>
+</svg>
+<figcaption>Med 2-leder måles R<sub>Pt100</sub> + 2·R<sub>L</sub>. Med 3-leder måles ledningsmotstanden og trekkes fra. 4-leder er mest nøyaktig.</figcaption>
+</figure>
+</div>
+<div class="ex"><b>Eksempel – hvorfor 3-leder?</b> To ledere à 0,5 Ω gir 1 Ω ekstra. Pt100 endrer seg 0,385 Ω/°C, så feilen blir \(1/0{,}385 \approx 2{,}6\ °\text{C}\) med 2-leder!</div>
+<p><b>Pt100 fordeler:</b> nøyaktig, stabil, lineær. <b>Ulemper:</b> tåler lavere temperatur enn termoelement (ca. opp til 600 °C), tregere, ømfintlig for vibrasjon, ledningsmotstand må kompenseres.</p>
+
+<h3>Andre temperaturmålere</h3>
+<table>
+<tr><th>Type</th><th>Virkemåte</th><th>Bruk / merknad</th></tr>
+<tr><td>Bimetall</td><td>To metaller med ulik lengdeutvidelse er valset sammen og bøyer seg ved temperaturendring.</td><td>Lokale termometre, termostater</td></tr>
+<tr><td>Væskefylt termometer</td><td>Væske utvider seg i et rør/kapillar.</td><td>Lokal avlesning</td></tr>
+<tr><td>Termostat</td><td>Temperaturbryter: av/på ved settpunkt, med hysterese.</td><td>Varmeovner, alarmer, vern</td></tr>
+<tr><td>IR (infrarød)</td><td>Måler varmestrålingen fra overflaten. Må stille riktig emissivitet.</td><td>Berøringsfri: motorlager, el-anlegg/tavler, kondenspotter, bevegelige deler</td></tr>
+</table>
+<p><b>Ex-område:</b> temperaturmålesløyfer i eksplosjonsfarlige områder krever egensikker kobling (barriere/isolator) og godkjent utstyr.</p>
+</section>
+
+<!-- ======================= FLOW ======================= -->
+<section id="flow">
+<h2>Kapittel 11 – Måle gjennomstrømning</h2>
+<p>Hele kapittelet er pensum. Grunnleggende fysikk (s. 316–322) er selvstudium. Måleenheter: s. 322–325.</p>
+
+<div class="grid2">
+<div class="f" style="margin-top:0">
+<h3>Volumstrøm og massestrøm</h3>
+\[ \dot q = A\cdot v \qquad \dot m = \dot q\cdot\rho \]
+<p class="sym">q̇ = volumstrøm (m³/s) · A = rørets tverrsnitt (m²) · v = hastighet (m/s) · ṁ = massestrøm (kg/s)</p>
+</div>
+<figure>
+<svg viewBox="0 0 340 170" role="img" aria-label="Rør med volumstrøm">
+<rect x="20" y="50" width="250" height="70" class="wat"/>
+<line class="l" x1="20" y1="50" x2="270" y2="50" stroke-width="3"/><line class="l" x1="20" y1="120" x2="270" y2="120" stroke-width="3"/>
+<ellipse cx="270" cy="85" rx="14" ry="35" class="acf"/>
+<text x="295" y="90" class="md acc b">A</text>
+<line class="w" x1="60" y1="85" x2="200" y2="85"/><polygon points="208,85 196,79 196,91" class="wrm"/>
+<text x="130" y="76" text-anchor="middle" class="md wrm b">v</text>
+<line class="l" x1="250" y1="130" x2="250" y2="160"/><line class="l" x1="290" y1="130" x2="290" y2="160"/>
+<text x="270" y="155" text-anchor="middle" class="sm">d</text>
+<text x="140" y="25" text-anchor="middle" class="sm">q̇ = A · v = (πd²/4) · v</text>
+</svg>
+</figure>
+</div>
+
+<h3>Laminær og turbulent strømning – Reynolds tall</h3>
+<div class="grid2">
+<div>
+\[ Re = \frac{\rho\, v\, D}{\mu} \]
+<p class="sym">ρ = tetthet · v = hastighet · D = rørdiameter · μ = dynamisk viskositet (Pa·s). Re har ingen enhet.</p>
+<ul><li>Re &lt; 2000: <b>laminær</b> (lagvis, rolig)</li><li>2000–4000: overgang</li><li>Re &gt; 4000: <b>turbulent</b> (virvler)</li></ul>
+<p>De fleste målere (måleskive, vortex, turbin) krever <b>turbulent</b> strømning og et jevnt strømningsprofil – derfor rette rørstrekk før og etter måleren.</p>
+<div class="ex"><b>Eksempel</b> Vann (ρ = 1000, μ = 0,001 Pa·s), v = 2 m/s, D = 0,1 m: \(Re=\frac{1000\cdot2\cdot0{,}1}{0{,}001}=200\,000\) → turbulent.</div>
+</div>
+<figure>
+<svg viewBox="0 0 340 250" role="img" aria-label="Strømningsprofiler">
+<text x="85" y="20" text-anchor="middle" class="sm b">Laminær</text>
+<line class="l" x1="20" y1="35" x2="150" y2="35" stroke-width="3"/><line class="l" x1="20" y1="225" x2="150" y2="225" stroke-width="3"/>
+<path class="a" d="M40 37 Q 140 130 40 223"/>
+<line class="t" x1="40" y1="37" x2="40" y2="223"/>
+<line class="l" x1="40" y1="80" x2="83" y2="80"/><line class="l" x1="40" y1="130" x2="112" y2="130"/><line class="l" x1="40" y1="180" x2="83" y2="180"/>
+<text x="255" y="20" text-anchor="middle" class="sm b">Turbulent</text>
+<line class="l" x1="190" y1="35" x2="320" y2="35" stroke-width="3"/><line class="l" x1="190" y1="225" x2="320" y2="225" stroke-width="3"/>
+<path class="a" d="M210 37 C 280 50, 285 60, 285 130 C 285 200, 280 210, 210 223"/>
+<line class="t" x1="210" y1="37" x2="210" y2="223"/>
+<line class="l" x1="210" y1="80" x2="281" y2="80"/><line class="l" x1="210" y1="130" x2="285" y2="130"/><line class="l" x1="210" y1="180" x2="281" y2="180"/>
+<text x="85" y="245" text-anchor="middle" class="sm">parabelformet</text><text x="255" y="245" text-anchor="middle" class="sm">flatt profil</text>
+</svg>
+<figcaption>Pilene viser hastigheten tvers over røret.</figcaption>
+</figure>
+</div>
+
+<h3>Bernoulli – statisk og dynamisk energi</h3>
+<p>Summen av statisk trykk og dynamisk trykk er konstant langs et rør (uten tap). Øker hastigheten, faller det statiske trykket. Dette er grunnlaget for måleskive, venturi og pitotrør.</p>
+\[ p_1+\tfrac12\rho v_1^2 = p_2+\tfrac12\rho v_2^2 \qquad A_1 v_1 = A_2 v_2 \]
+
+<h3>Differansetrykk-målere (kvadratisk måling)</h3>
+\[ \dot q = k\sqrt{\frac{\Delta p}{\rho}}\quad\text{(lærerens ark)}\qquad\text{forenklet: } \dot q = k\sqrt{p_1-p_2} \]
+<div class="key"><b>Kvadratisk sammenheng</b>Volumstrømmen er proporsjonal med <b>roten</b> av Δp. Dobbel strømning gir <b>fire ganger</b> så stor Δp. Ved 50 % strømning er Δp bare 25 % av maks – derfor blir målingen unøyaktig ved lav strømning. Måleomformeren (eller PLS-en) må ta kvadratroten.</div>
+<div class="grid2">
+<figure>
+<svg viewBox="0 0 340 220" role="img" aria-label="Måleskive med d/p-celle">
+<text x="170" y="20" text-anchor="middle" class="md b">Måleskive</text>
+<rect x="20" y="60" width="300" height="70" class="wat"/>
+<line class="l" x1="20" y1="60" x2="320" y2="60" stroke-width="3"/><line class="l" x1="20" y1="130" x2="320" y2="130" stroke-width="3"/>
+<rect x="166" y="50" width="8" height="30" fill="var(--ink)"/><rect x="166" y="110" width="8" height="30" fill="var(--ink)"/>
+<path class="a" d="M40 75 Q150 75 170 82 Q200 92 300 75" stroke-width="1.5"/><path class="a" d="M40 115 Q150 115 170 108 Q200 98 300 115" stroke-width="1.5"/>
+<line class="w" x1="40" y1="95" x2="110" y2="95"/><polygon points="116,95 106,90 106,100" class="wrm"/>
+<line class="l" x1="130" y1="60" x2="130" y2="170"/><line class="l" x1="210" y1="60" x2="210" y2="170"/>
+<rect x="135" y="160" width="70" height="36" rx="6" class="acf"/><text x="170" y="183" text-anchor="middle" class="sm b">d/p-celle</text>
+<line class="l" x1="130" y1="170" x2="135" y2="170"/><line class="l" x1="210" y1="170" x2="205" y2="170"/>
+<text x="120" y="155" text-anchor="end" class="sm b">HP</text><text x="218" y="155" class="sm b">LP</text>
+<text x="170" y="44" text-anchor="middle" class="sm">skive med hull</text>
+</svg>
+<figcaption>Hullet i skiven gir innsnevring → høyere hastighet → lavere trykk etter skiven. Δp måles med d/p-celle.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 340 220" role="img" aria-label="Venturidyse">
+<text x="170" y="20" text-anchor="middle" class="md b">Venturidyse</text>
+<path class="wat" d="M20 60 H90 L150 85 H190 L310 60 V130 L190 105 H150 L90 130 H20 Z"/>
+<path class="l" d="M20 60 H90 L150 85 H190 L310 60" stroke-width="3"/><path class="l" d="M20 130 H90 L150 105 H190 L310 130" stroke-width="3"/>
+<line class="w" x1="35" y1="95" x2="70" y2="95"/><polygon points="76,95 66,90 66,100" class="wrm"/>
+<line class="w" x1="148" y1="95" x2="185" y2="95" stroke-width="3"/><polygon points="192,95 180,89 180,101" class="wrm"/>
+<text x="55" y="88" text-anchor="middle" class="sm b">v₁, A₁</text><text x="170" y="122" text-anchor="middle" class="sm b">v₂, A₂</text>
+<line class="l" x1="60" y1="130" x2="60" y2="165"/><line class="l" x1="170" y1="105" x2="170" y2="165"/>
+<rect x="85" y="158" width="64" height="34" rx="6" class="acf"/><text x="117" y="180" text-anchor="middle" class="sm b">d/p</text>
+<line class="l" x1="60" y1="165" x2="85" y2="165"/><line class="l" x1="170" y1="165" x2="149" y2="165"/>
+<text x="55" y="210" text-anchor="middle" class="sm">HP</text><text x="175" y="210" text-anchor="middle" class="sm">LP</text>
+</svg>
+<figcaption>Myk innsnevring og utvidelse gir lite permanent trykktap.</figcaption>
+</figure>
+</div>
+<div class="ex"><b>Eksempel – venturi</b> Vann, d₁ = 100 mm, d₂ = 50 mm, v₁ = 2 m/s. Arealet blir 1/4, så \(v_2=4\cdot2=8\ \text{m/s}\).
+\[ \Delta p = \tfrac12\rho(v_2^2-v_1^2)=\tfrac12\cdot1000\cdot(64-4)=30\,000\ \text{Pa}=30\ \text{kPa}=0{,}3\ \text{bar} \]</div>
+
+<div class="grid2">
+<figure>
+<svg viewBox="0 0 340 200" role="img" aria-label="Pitotrør">
+<text x="170" y="20" text-anchor="middle" class="md b">Pitotrør</text>
+<rect x="20" y="70" width="300" height="80" class="wat"/>
+<line class="l" x1="20" y1="70" x2="320" y2="70" stroke-width="3"/><line class="l" x1="20" y1="150" x2="320" y2="150" stroke-width="3"/>
+<path class="a" d="M130 110 H180 V40" stroke-width="4"/>
+<line class="l" x1="240" y1="70" x2="240" y2="40" stroke-width="3"/>
+<line class="w" x1="40" y1="110" x2="100" y2="110"/><polygon points="108,110 98,105 98,115" class="wrm"/>
+<text x="185" y="35" class="sm acc b">p<tspan dy="3" font-size="9">t</tspan><tspan dy="-3"> (totaltrykk)</tspan></text>
+<text x="245" y="58" class="sm b">p<tspan dy="3" font-size="9">s</tspan><tspan dy="-3"> (statisk)</tspan></text>
+<text x="170" y="185" text-anchor="middle" class="sm">v = √(2(p<tspan dy="3" font-size="9">t</tspan><tspan dy="-3"> − p</tspan><tspan dy="3" font-size="9">s</tspan><tspan dy="-3">)/ρ)</tspan></text>
+</svg>
+<figcaption>Røret som peker mot strømmen måler totaltrykk, hullet i veggen statisk trykk. Annubar = flere pitotrør i én stav som gir et gjennomsnitt.</figcaption>
+</figure>
+<div>
+\[ v=\sqrt{\frac{2}{\rho}(p_t-p_s)} \]
+<div class="ex"><b>Eksempel – luft</b> ρ = 1,2 kg/m³, \(p_t-p_s=150\ \text{Pa}\): \(v=\sqrt{\frac{2\cdot150}{1{,}2}}=15{,}8\ \text{m/s}\).</div>
+<p><b>Kompensering:</b> For gass og damp endres tettheten med trykk og temperatur. Multivariable målere måler Δp, statisk trykk og temperatur samtidig og regner ut korrigert strømning.</p>
+</div>
+</div>
+
+<h3>Oversikt over målere</h3>
+<table>
+<tr><th>Måler</th><th>Virkemåte</th><th>Fordeler</th><th>Ulemper / krav</th></tr>
+<tr><td>Måleskive</td><td>Δp over innsnevring (Bernoulli)</td><td>Billig, enkel, standardisert, ingen bevegelige deler</td><td>Stort permanent trykktap, kvadratisk (dårlig ved lav strømning), krever lange rette rørstrekk, slitasje på kant</td></tr>
+<tr><td>Venturidyse</td><td>Δp over myk innsnevring</td><td>Lite trykktap, tåler urent medium</td><td>Dyr, lang og tung</td></tr>
+<tr><td>Pitot / Annubar</td><td>Totaltrykk − statisk trykk</td><td>Lite trykktap, kan monteres i store rør</td><td>Måler hastighet i ett (eller noen) punkt, kan tettes</td></tr>
+<tr><td>Turbinmåler</td><td>Turbinhjul roterer; turtall ∝ hastighet</td><td>Nøyaktig, stort måleområde</td><td>Bevegelige deler (slitasje), kun rene medier</td></tr>
+<tr><td>Magnetisk (induktiv)</td><td>Faradays lov: ledende væske gjennom magnetfelt induserer spenning U ∝ v</td><td>Ingen trykktap, ingen bevegelige deler, tåler slam</td><td>Væsken <b>må være elektrisk ledende</b> – ikke gass, olje eller destillert vann. Røret må være fullt</td></tr>
+<tr><td>Vortex (virvelmåler)</td><td>Et legeme i røret lager virvler; frekvensen ∝ hastighet</td><td>Væske, gass og damp, ingen bevegelige deler</td><td>Krever turbulent strømning, rette rørstrekk, ikke ved lav strømning</td></tr>
+<tr><td>Coriolis</td><td>Vibrerende rør vris av massestrømmen; faseforskyvningen måles</td><td>Måler <b>massestrøm direkte</b> og tetthet, svært nøyaktig, uavhengig av viskositet</td><td>Dyr, trykktap, vanskelig i store dimensjoner</td></tr>
+<tr><td>Ultralyd – gangtid</td><td>Lyd sendes med og mot strømmen; tidsforskjellen ∝ hastighet</td><td>Ingen trykktap, kan festes utenpå røret (clamp-on)</td><td>Rene væsker, påvirkes av bobler/partikler</td></tr>
+<tr><td>Ultralyd – doppler</td><td>Frekvensforskyvning fra partikler/bobler</td><td>For forurensede væsker</td><td>Krever partikler, mindre nøyaktig</td></tr>
+<tr><td>Rotameter</td><td>Flottør løftes i konisk rør</td><td>Enkel, lokal avlesning, billig</td><td>Må stå loddrett, lite nøyaktig</td></tr>
+<tr><td>Vekter</td><td>Beholdervekt, transportbåndvekt, fallstrømvekt</td><td>For faste stoffer/pulver (næringsmiddel)</td><td>Mekanisk følsom</td></tr>
+<tr><td>Strømningsvakt</td><td>Av/på når strømning er over/under en grense</td><td>Vern av pumper, alarm</td><td>Kun grenseverdi</td></tr>
+</table>
+</section>
+
+<!-- ======================= FORMLER ======================= -->
+<section id="formler">
+<h2>Formelsamling med eksempler</h2>
+<p>Alle formlene fra lærerens formelark, ryddet og forklart – pluss noen ekstra som er nyttige. Formler merket <span class="pill">lærerens ark</span> står kanskje ikke i den offisielle formelsamlingen, så de må du kunne.</p>
+
+<div class="f">
+<h3>1. Utgangssignal fra måleomformer <span class="pill">lærerens ark</span></h3>
+\[ \text{Utgang} = \frac{\text{Signalomfang}}{\text{Måleomfang}}\cdot(\text{Målt verdi}-\text{Målenullpunkt})+\text{Signalnullpunkt} \]
+<p class="sym">Signalomfang = 20 − 4 = 16 mA · Måleomfang = øvre − nedre målegrense · Signalnullpunkt = 4 mA</p>
+<div class="ex"><b>Eksempel</b> Nivåmåler 0–8 m, 4–20 mA. Nivået er 3 m. \(I=\frac{16}{8}(3-0)+4=10\ \text{mA}\).</div>
+</div>
+
+<div class="f">
+<h3>2. Målt verdi fra signal (baklengs) <span class="pill">lærerens ark</span></h3>
+\[ \text{Målt verdi} = \frac{(\text{Utgang}-\text{Signalnullpunkt})\cdot\text{Måleomfang}}{\text{Signalomfang}}+\text{Målenullpunkt} \]
+<div class="ex"><b>Eksempel</b> Temperaturmåler 25–100 °C viser 12 mA. \(t=\frac{(12-4)\cdot75}{16}+25=62{,}5\ °\text{C}\) (stemmer med grafen på lysbildet).</div>
+</div>
+
+<div class="f">
+<h3>3. Forsterkning <span class="pill">lærerens ark</span></h3>
+\[ \text{Forsterkning}=\frac{\text{Signalomfang}}{\text{Måleomfang}} \]
+<div class="ex"><b>Eksempel</b> 15–35 bar → 4–20 mA: \(\frac{16\ \text{mA}}{20\ \text{bar}}=0{,}8\ \text{mA/bar}\). Hver bar trykkøkning gir 0,8 mA mer.</div>
+</div>
+
+<div class="f">
+<h3>4. Nøyaktighet i prosent <span class="pill">lærerens ark</span></h3>
+\[ \text{Nøyaktighet}=\frac{\text{avvik}}{\text{måleomfang}}\cdot100\ \% \]
+<div class="ex"><b>Eksempel</b> Måleomfang 20 bar, største avvik 0,05 bar: \(\frac{0{,}05}{20}\cdot100=0{,}25\ \%\).</div>
+</div>
+
+<div class="f">
+<h3>5. Total målefeil (RSS)</h3>
+\[ e_{tot}=\sqrt{e_1^2+e_2^2+\dots+e_n^2} \]
+<div class="ex"><b>Eksempel</b> ±0,1 %, ±0,2 % og ±0,05 % → ±0,23 %.</div>
+</div>
+
+<div class="f">
+<h3>6. Trykk <span class="pill">lærerens ark</span></h3>
+\[ p=\frac{F}{A}\qquad p=\rho g h\qquad p_{abs}=p_{over}+p_{atm} \]
+<p class="sym">1 bar = 100 000 Pa = 100 kPa ≈ 14,5 psi · 1 atm = 1,013 bar · g = 9,81 m/s²</p>
+<div class="ex"><b>Eksempel</b> Hva er trykket i bunnen av en 4 m høy vanntank (ρ = 1000)? \(p=1000\cdot9{,}81\cdot4=39\,240\ \text{Pa}\approx0{,}39\ \text{bar}\). Tommelfingerregel: <b>10 m vann ≈ 1 bar</b>.</div>
+</div>
+
+<div class="f">
+<h3>7. Nivå fra differansetrykk <span class="pill">lærerens ark</span></h3>
+<div class="grid2"><div>
+\[ h=\frac{p_h-p_l}{\rho g} \]
+<p class="sym">p<sub>h</sub> = trykk på høytrykkssiden (bunn) · p<sub>l</sub> = trykk på lavtrykkssiden (topp)</p>
+<div class="ex"><b>Eksempel</b> Lukket tank, p<sub>h</sub> = 2,48 bar, p<sub>l</sub> = 2 bar, ρ = 1040 kg/m³.
+\[ h=\frac{(2{,}48-2)\cdot10^5}{1040\cdot9{,}81}=\frac{48\,000}{10\,202}=4{,}70\ \text{m} \]</div>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 240 230" role="img" aria-label="Lukket tank">
+<rect x="40" y="20" width="120" height="180" rx="10" class="l"/>
+<rect x="42" y="80" width="116" height="118" class="wat"/>
+<text x="100" y="55" text-anchor="middle" class="sm">p<tspan dy="3" font-size="9">l</tspan></text>
+<text x="100" y="185" text-anchor="middle" class="sm b">p<tspan dy="3" font-size="9">h</tspan></text>
+<line class="w" x1="20" y1="82" x2="20" y2="196"/><polygon points="20,80 16,90 24,90" class="wrm"/><polygon points="20,198 16,188 24,188" class="wrm"/>
+<text x="12" y="142" text-anchor="end" class="md wrm b">h</text>
+<line class="l" x1="160" y1="40" x2="210" y2="40"/><line class="l" x1="210" y1="40" x2="210" y2="160"/><line class="l" x1="160" y1="190" x2="185" y2="190"/>
+<rect x="180" y="160" width="50" height="40" rx="6" class="acf"/><text x="205" y="185" text-anchor="middle" class="sm b">d/p</text>
+</svg>
+</figure></div>
+</div>
+
+<div class="f">
+<h3>8. Kapasitans <span class="pill">lærerens ark</span></h3>
+<div class="grid2"><div>
+\[ C=\varepsilon\frac{A}{l}\qquad \varepsilon=\varepsilon_0\cdot\varepsilon_r \]
+<p class="sym">C = kapasitans (F) · A = plateareal (m²) · l = avstand mellom platene (m) · ε₀ = 8,85·10⁻¹² F/m · ε<sub>r</sub> = relativ dielektrisitet (luft ≈ 1, vann ≈ 80)</p>
+<p><b>Trykk:</b> membranen flytter seg → l endres. <b>Nivå:</b> væske erstatter luft → ε endres.</p>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 240 170" role="img" aria-label="Platekondensator">
+<rect x="50" y="30" width="14" height="110" class="met"/><rect x="176" y="30" width="14" height="110" class="met"/>
+<rect x="64" y="30" width="112" height="110" fill="var(--ac-t)"/>
+<text x="120" y="90" text-anchor="middle" class="md acc b">ε</text>
+<line class="l" x1="64" y1="155" x2="176" y2="155"/><polygon points="64,155 72,151 72,159" fill="var(--ink)"/><polygon points="176,155 168,151 168,159" fill="var(--ink)"/>
+<text x="120" y="150" text-anchor="middle" class="sm b">l</text>
+<text x="57" y="22" text-anchor="middle" class="sm b">A</text>
+</svg>
+</figure></div>
+</div>
+
+<div class="f">
+<h3>9. Volumstrøm og massestrøm <span class="pill">lærerens ark</span></h3>
+\[ \dot q=A\cdot v=\frac{\pi d^2}{4}\cdot v\qquad \dot m=\dot q\cdot\rho\qquad t_{fylle}=\frac{V}{\dot q} \]
+<div class="ex"><b>Eksempel (sluttprøven)</b> Innløp d = 75 mm, v = 2,6 m/s.
+\[ \dot q=\frac{\pi\cdot0{,}075^2}{4}\cdot2{,}6=11{,}49\cdot10^{-3}\ \text{m}^3/\text{s} \]
+Med ρ = 1125 kg/m³: \(\dot m=11{,}49\cdot10^{-3}\cdot1125=12{,}9\ \text{kg/s}\).</div>
+<div class="obs"><b>Husk enhetene</b>mm → m (75 mm = 0,075 m). m³/s · 3600 = m³/h. 1 m³ = 1000 liter.</div>
+</div>
+
+<div class="f">
+<h3>10. Reynolds tall <span class="pill">lærerens ark</span></h3>
+\[ Re=\frac{\rho v D}{\mu} \]
+<p>Under ca. 2000 laminær, over ca. 4000 turbulent.</p>
+<div class="ex"><b>Eksempel</b> Olje ρ = 900, μ = 0,1 Pa·s, v = 1 m/s, D = 0,05 m: \(Re=\frac{900\cdot1\cdot0{,}05}{0{,}1}=450\) → laminær. En vortexmåler vil ikke fungere her.</div>
+</div>
+
+<div class="f">
+<h3>11. Bernoulli og kontinuitet <span class="pill">lærerens ark</span></h3>
+\[ p_1+\tfrac12\rho v_1^2=p_2+\tfrac12\rho v_2^2\qquad e=p+\tfrac12\rho v^2\qquad \Delta p=p_1-p_2 \]
+\[ v_2=\sqrt{\frac{2\left(p_1+\frac{\rho}{2}v_1^2-p_2\right)}{\rho}}\qquad A_1v_1=A_2v_2 \]
+<div class="ex"><b>Eksempel</b> Vann, p₁ = 200 kPa, v₁ = 2 m/s, p₂ = 170 kPa. \(v_2=\sqrt{\frac{2(200\,000+500\cdot4-170\,000)}{1000}}=\sqrt{64}=8\ \text{m/s}\).</div>
+</div>
+
+<div class="f">
+<h3>12. Differansetrykk-måling (kvadratisk) <span class="pill">lærerens ark</span></h3>
+\[ \dot q=k\sqrt{\frac{\Delta p}{\rho}} \qquad\Rightarrow\qquad \frac{\dot q_2}{\dot q_1}=\sqrt{\frac{\Delta p_2}{\Delta p_1}} \]
+<div class="ex"><b>Eksempel</b> Ved 100 m³/h er Δp = 400 mbar. Hva er Δp ved 50 m³/h? \(\Delta p_2=400\cdot(50/100)^2=100\ \text{mbar}\).</div>
+</div>
+
+<div class="f">
+<h3>13. Gasshastighet med pitotrør <span class="pill">lærerens ark</span></h3>
+\[ v=\sqrt{\frac{2}{\rho}(p_t-p_s)} \]
+<div class="ex"><b>Eksempel</b> Luft ρ = 1,2 kg/m³, p<sub>t</sub> − p<sub>s</sub> = 150 Pa → v = 15,8 m/s.</div>
+</div>
+
+<div class="f">
+<h3>14. Resistans og Pt100 <span class="pill">lærerens ark</span></h3>
+\[ R=\frac{\rho\, l}{A}\qquad R_T=R_0(1+\alpha t)\qquad R_t=R_0(1+\alpha t+\beta t^2) \]
+<p class="sym">ρ her = resistivitet (Ω·m), ikke tetthet! · Pt100: R₀ = 100 Ω, α = 0,00385 /°C</p>
+<div class="ex"><b>Eksempel</b> 80 °C: \(R=100(1+0{,}00385\cdot80)=130{,}8\ \Omega\).</div>
+</div>
+
+<div class="f">
+<h3>15. Temperatur</h3>
+\[ T_K=t_{°C}+273\qquad t_{°F}=1{,}8\,t_{°C}+32 \]
+</div>
+
+<div class="f">
+<h3>16. Geometri <span class="pill">lærerens ark</span></h3>
+<div class="grid2"><div>
+\[ A=\pi r^2=\frac{\pi d^2}{4}\qquad V=A\cdot h\qquad O=2\pi r=\pi d \]
+<div class="ex"><b>Eksempel (sluttprøven)</b> Tank d = 2 m, h = 4 m: \(V=\frac{\pi\cdot2^2}{4}\cdot4=12{,}57\ \text{m}^3\).</div>
+</div>
+<figure style="margin:0">
+<svg viewBox="0 0 240 220" role="img" aria-label="Sylinder">
+<ellipse cx="120" cy="40" rx="70" ry="16" class="acf"/>
+<path class="l" d="M50 40 V180 A70 16 0 0 0 190 180 V40"/>
+<path class="t" d="M50 180 A70 16 0 0 1 190 180"/>
+<line class="l" x1="50" y1="40" x2="190" y2="40" stroke-dasharray="3 3"/>
+<text x="120" y="34" text-anchor="middle" class="sm b">d</text>
+<line class="w" x1="215" y1="42" x2="215" y2="178"/><polygon points="215,40 211,50 219,50" class="wrm"/><polygon points="215,180 211,170 219,170" class="wrm"/>
+<text x="222" y="114" class="md wrm b">h</text>
+<text x="120" y="115" text-anchor="middle" class="sm">V = A · h</text>
+</svg>
+</figure></div>
+</div>
+
+<div class="f">
+<h3>17. Tetthet, masse og blanding</h3>
+\[ \rho=\frac{m}{V}\qquad m=\rho V\qquad \rho_{blanding}=\frac{m_1+m_2}{V_1+V_2} \]
+<p>Når væske varmes opp er <b>massen den samme</b>, men volumet øker: \(V_2=V_1\cdot\frac{\rho_1}{\rho_2}\).</p>
+<div class="ex"><b>Eksempel</b> 12,57 m³ med ρ = 1125 varmes til ρ = 1090: \(V_2=12{,}57\cdot\frac{1125}{1090}=12{,}97\ \text{m}^3\).</div>
+</div>
+
+<div class="f">
+<h3>18. Radar / ultralyd (gangtid)</h3>
+\[ a=\frac{v\cdot t}{2}\qquad h=H-a \]
+<p class="sym">v = 3·10⁸ m/s for radar · ca. 343 m/s for lyd i luft ved 20 °C · t = tur–retur-tid</p>
+</div>
+
+<div class="f">
+<h3>19. Last i 4–20 mA-sløyfen (ekstra)</h3>
+\[ R_{maks}=\frac{U_{forsyning}-U_{min,transmitter}}{I_{maks}} \]
+<div class="ex"><b>Eksempel</b> 24 V forsyning, transmitteren trenger minst 10,5 V, I = 20 mA: \(R_{maks}=\frac{24-10{,}5}{0{,}020}=675\ \Omega\). Summen av ledninger, inngangskort og barrierer må være under dette.</div>
+</div>
+</section>
+
+<!-- ======================= KALKULATORER ======================= -->
+<section id="kalk">
+<h2>Kalkulatorer – sjekk svarene dine</h2>
+<p>Regn alltid først for hånd (det er det du gjør på prøven). Bruk kalkulatorene for å kontrollere svaret.</p>
+
+<div class="calc"><h3>4–20 mA ⇄ målt verdi</h3>
+<div class="row">
+<label>Nedre grense (zero)<input id="c1lo" type="number" value="15"></label>
+<label>Øvre grense (span)<input id="c1hi" type="number" value="35"></label>
+<label>Signal null<input id="c1s0" type="number" value="4"></label>
+<label>Signal maks<input id="c1s1" type="number" value="20"></label>
+</div>
+<div class="row">
+<label>Målt verdi<input id="c1v" type="number" value="28"></label>
+<label>… eller signal (mA)<input id="c1i" type="number" placeholder="f.eks. 12"></label>
+</div>
+<div class="out" id="c1o"></div></div>
+
+<div class="calc"><h3>Trykkenheter</h3>
+<div class="row"><label>Verdi<input id="c2v" type="number" value="2.5"></label>
+<label>Enhet<select id="c2u"><option value="1e5">bar</option><option value="1">Pa</option><option value="1000">kPa</option><option value="1e6">MPa</option><option value="100">mbar</option><option value="6894.76">psi</option><option value="98066.5">at</option><option value="101325">atm</option><option value="133.322">mmHg</option><option value="9.80665">mmVS</option></select></label></div>
+<div class="out" id="c2o"></div></div>
+
+<div class="calc"><h3>Hydrostatisk trykk ⇄ nivå</h3>
+<div class="row"><label>Tetthet ρ (kg/m³)<input id="c3r" type="number" value="1000"></label>
+<label>Nivå h (m)<input id="c3h" type="number" value="4"></label>
+<label>… eller Δp (kPa)<input id="c3p" type="number" placeholder="f.eks. 25"></label></div>
+<div class="out" id="c3o"></div></div>
+
+<div class="calc"><h3>Strømning i rør</h3>
+<div class="row"><label>Diameter d (mm)<input id="c4d" type="number" value="75"></label>
+<label>Hastighet v (m/s)<input id="c4v" type="number" value="2.6"></label>
+<label>Tetthet ρ (kg/m³)<input id="c4r" type="number" value="1000"></label>
+<label>Viskositet μ (Pa·s)<input id="c4m" type="number" value="0.001"></label>
+<label>Tankvolum V (m³)<input id="c4V" type="number" value="12.57"></label></div>
+<div class="out" id="c4o"></div></div>
+
+<div class="calc"><h3>Pt100 og temperatur</h3>
+<div class="row"><label>Temperatur (°C)<input id="c5t" type="number" value="100"></label>
+<label>… eller resistans (Ω)<input id="c5r" type="number" placeholder="f.eks. 119.25"></label>
+<label>R₀ (Ω)<input id="c5r0" type="number" value="100"></label></div>
+<div class="out" id="c5o"></div></div>
+
+<div class="calc"><h3>Total målefeil (RSS)</h3>
+<div class="row"><label>Feil i % (skill med mellomrom)<input id="c6e" type="text" value="0.1 0.2 0.05" style="width:240px"></label></div>
+<div class="out" id="c6o"></div></div>
+</section>
+
+<!-- ======================= ØVING ======================= -->
+<section id="oving">
+<h2>Øvingsoppgaver med løsning</h2>
+<p>Prøv selv først – åpne løsningen etterpå. Oppgavene følger stilen på sluttprøven.</p>
+
+<h3>Teori</h3>
+<details><summary>1. Hva er forskjellen mellom kalibrering og justering?</summary><div class="sol">
+<p><b>Kalibrering</b> er å <i>kontrollere</i> et instrument: Vi sammenligner det med et referanseinstrument som er ca. 10 ganger mer nøyaktig, på stigende og fallende verdi, og dokumenterer avviket i et kalibreringsbevis. Ingenting endres på instrumentet.</p>
+<p><b>Justering</b> er å <i>korrigere</i> instrumentet (stille zero og span) når avviket er utenfor toleransen, slik at det igjen måler riktig. Etterpå kalibreres det på nytt. (s. 204, 205, 219, 222)</p></div></details>
+
+<details><summary>2. Hva menes med målenøyaktighet?</summary><div class="sol"><p>Hvor nær den målte verdien ligger den sanne verdien. Ingen måling er helt riktig, fordi alle instrumenter har avvik (toleranser, slitasje, hysterese, linearitet, temperatur m.m.). Nøyaktighet oppgis ofte i prosent av måleomfanget: avvik/måleomfang · 100 %. (s. 208–212, 224)</p></div></details>
+
+<details><summary>3. Hva er hysterese?</summary><div class="sol"><p>At instrumentet viser forskjellig verdi for samme inngang avhengig av om inngangen <b>stiger</b> eller <b>faller</b>. Skyldes friksjon, slakk og elastisitet i mekaniske deler. Hysteresefeilen er den største forskjellen mellom stigende og fallende kurve. Derfor kalibreres det i begge retninger. (s. 211, 223)</p></div></details>
+
+<details><summary>4. Hva menes med sporbarhet?</summary><div class="sol"><p>At et måleresultat kan knyttes til en nasjonal eller internasjonal standard gjennom en <b>ubrutt kjede av kalibreringer</b>, der hver har kjent usikkerhet. Referanseinstrumentet ditt er kalibrert mot et bedre instrument, som igjen er kalibrert mot et enda bedre, helt opp til f.eks. Justervesenet. (s. 204, 206)</p></div></details>
+
+<details><summary>5. Hvorfor starter standardsignalet på 4 mA og ikke 0 mA?</summary><div class="sol"><p>«Levende null»: 0 % måling gir 4 mA. Hvis signalet faller til 0 mA, vet systemet at det er brudd på kabelen eller feil i instrumentet. I tillegg kan 2-leder-transmittere hente strømforsyningen sin fra de første 4 mA.</p></div></details>
+
+<details><summary>6. Forklar forskjellen på termoelement og Pt100.</summary><div class="sol">
+<table><tr><th></th><th>Termoelement</th><th>Pt100</th></tr>
+<tr><td>Prinsipp</td><td>Spenning mellom to ulike metaller (Seebeck)</td><td>Resistansen i platina øker med temperaturen</td></tr>
+<tr><td>Temperatur</td><td>Høy (over 1000 °C)</td><td>Lavere (ca. −200 til 600 °C)</td></tr>
+<tr><td>Nøyaktighet</td><td>Lavere</td><td>Høy og stabil</td></tr>
+<tr><td>Kabel</td><td>Kompensasjonskabel + kaldpunktkompensering</td><td>Vanlig kobber, men 3- eller 4-leder for å fjerne ledningsmotstand</td></tr></table></div></details>
+
+<details><summary>7. Hvorfor kan en magnetisk (induktiv) strømningsmåler ikke brukes på olje?</summary><div class="sol"><p>Den virker etter Faradays induksjonslov: en <b>elektrisk ledende</b> væske som beveger seg gjennom et magnetfelt induserer en spenning. Olje (og gass, destillert vann) leder ikke strøm, så det induseres ingen målbar spenning.</p></div></details>
+
+<h3>Beregning</h3>
+<details><summary>8. Et instrument kan måle 0–50 bar og er stilt inn på 15–35 bar, 4–20 mA. Finn range, måleområde, måleomfang, span, zero og signalet ved 28 bar.</summary><div class="sol">
+<p>Range: 0 → 50 bar · Måleområde: 15 → 35 bar · Måleomfang: 20 bar · Span: 35 bar · Zero: 15 bar</p>
+\[ I=\frac{16}{20}(28-15)+4=14{,}4\ \text{mA} \]</div></details>
+
+<details><summary>9. En nivåtransmitter 0–6 m gir 9,6 mA. Hva er nivået?</summary><div class="sol">\[ h=\frac{(9{,}6-4)\cdot6}{16}+0=2{,}1\ \text{m} \]</div></details>
+
+<details><summary>10. Regn om 3,5 bar til kPa, psi og mVS (meter vannsøyle).</summary><div class="sol"><p>3,5 bar = 350 kPa · 3,5 · 14,5 ≈ 50,8 psi · 350 000 / 9810 ≈ 35,7 mVS</p></div></details>
+
+<details><summary>11. En åpen tank med væske ρ = 1150 kg/m³. Trykktransmitteren i bunnen viser 0,45 bar. Hvor høyt står væsken?</summary><div class="sol">\[ h=\frac{p}{\rho g}=\frac{45\,000}{1150\cdot9{,}81}=3{,}99\ \text{m} \]</div></details>
+
+<details><summary>12. En Pt100 viser 146,2 Ω. Hva er temperaturen?</summary><div class="sol">\[ t=\frac{146{,}2/100-1}{0{,}00385}=\frac{0{,}462}{0{,}00385}=120\ °\text{C} \]</div></details>
+
+<details><summary>13. Vann strømmer i et DN100-rør (d = 100 mm) med 1,5 m/s. Finn volumstrøm i m³/h og massestrøm.</summary><div class="sol">
+\[ \dot q=\frac{\pi\cdot0{,}1^2}{4}\cdot1{,}5=0{,}01178\ \text{m}^3/\text{s}=42{,}4\ \text{m}^3/\text{h}\qquad \dot m=0{,}01178\cdot1000=11{,}8\ \text{kg/s} \]</div></details>
+
+<details><summary>14. En måleskive gir 250 mbar ved full strømning (60 m³/h). Hva er strømningen når Δp = 62,5 mbar?</summary><div class="sol">\[ \dot q=60\cdot\sqrt{\frac{62{,}5}{250}}=60\cdot0{,}5=30\ \text{m}^3/\text{h} \]<p>Kvart så stor Δp gir halv strømning.</p></div></details>
+
+<h3>Sluttprøve 2 BAN 25 – oppgave 3 (fullt løst)</h3>
+<div class="card">
+<p>En tank skal varme opp væske (ρ = 1125 kg/m³ ved 20 °C). Tank: h = 4 m, d = 2 m. Innløp: d = 75 mm, v = 2,6 m/s. Utløp: d = 100 mm, v = 3,1 m/s.</p>
+</div>
+<details><summary>a) Tegn og forklar en målemetode for å fylle tanken.</summary><div class="sol">
+<p><b>Forslag: hydrostatisk nivåmåling med trykktransmitter</b> (eller d/p-celle hvis tanken er lukket). Bruk de 6 punktene fra malen:</p>
+<ol><li><b>Navn:</b> Hydrostatisk nivåmåling.</li>
+<li><b>Komponenter:</b> trykktransmitter med 4–20 mA, avstengningsventil, kabel til PLS. I tillegg en høynivåbryter (f.eks. vibrasjonsgaffel) som stopper fyllingen.</li>
+<li><b>Plassering:</b> i bunnen av tanken, på siden (nullpunkt ved tilkoblingen). Høynivåbryter i toppen.</li>
+<li><b>Virkemåte:</b> væsken over måleren gir trykket p = ρgh. Membranen i transmitteren bøyer seg og gir 4–20 mA.</li>
+<li><b>Målemetode:</b> PLS regner h = p/(ρg) og stenger innløpsventilen ved ønsket nivå.</li>
+<li><b>Fordeler/ulemper:</b> enkel, rimelig, sikker. Men tettheten endres når væsken varmes (1125 → 1090), så nivået blir feil hvis ρ ikke korrigeres. Alternativ: radar i toppen – påvirkes ikke av tetthet.</li></ol>
+<p>Tegn tanken med transmitteren (se tegningen under <a href="#niva">Nivå</a>).</p></div></details>
+<details><summary>b) Hvor lang tid tar det å fylle tanken?</summary><div class="sol">
+\[ V=\frac{\pi\cdot2^2}{4}\cdot4=12{,}57\ \text{m}^3 \qquad \dot q_{inn}=\frac{\pi\cdot0{,}075^2}{4}\cdot2{,}6=11{,}49\cdot10^{-3}\ \text{m}^3/\text{s} \]
+\[ t=\frac{12{,}57}{11{,}49\cdot10^{-3}}=1094\ \text{s}=18\ \text{min}\ 14\ \text{s} \]</div></details>
+<details><summary>c) Tegn og forklar en målemetode for temperaturen i tanken.</summary><div class="sol"><p><b>Pt100 i beskyttelsesrør (lomme) med temperaturtransmitter (TT), 3-leder.</b> Montert i nedre del av tanken så føleren alltid er dekket av væske. Platinaresistansen øker med temperaturen (R = R₀(1+αt)); TT gjør om til 4–20 mA. Fordeler: nøyaktig og stabil i dette området (20–125 °C). Lommen gjør at føleren kan byttes uten å tømme tanken, men gir litt tregere måling. 3-leder fjerner feilen fra ledningsmotstanden.</p></div></details>
+<details><summary>d) Væsken varmes til 125 °C og ρ blir 1090 kg/m³. Hvor stort volum opptar væsken nå?</summary><div class="sol">\[ V_2=V_1\cdot\frac{\rho_1}{\rho_2}=12{,}57\cdot\frac{1125}{1090}=12{,}97\ \text{m}^3 \]</div></details>
+<details><summary>e) Det blandes inn 1,5 m³ av et stoff med ρ = 2500 kg/m³. Hva blir tettheten i blandingen?</summary><div class="sol">
+\[ m_2=12{,}97\cdot1090=14\,137\ \text{kg}\qquad m_3=1{,}5\cdot2500=3750\ \text{kg} \]
+\[ \rho=\frac{14\,137+3750}{12{,}97+1{,}5}=\frac{17\,887}{14{,}47}=1236\ \text{kg/m}^3 \]</div></details>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var ids=['start','kap7','trykk','niva','temp','flow','formler','kalk','oving'];
+  var typeset={};
+  function show(){
+    var h=(location.hash||'#start').slice(1); if(ids.indexOf(h)<0) h='start';
+    ids.forEach(function(i){document.getElementById(i).classList.toggle('on',i===h);});
+    document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+h);});
+    window.scrollTo(0,0);
+    if(!typeset[h]){
+      var go=function(){ if(window.MathJax&&MathJax.typesetPromise){ typeset[h]=true; MathJax.typesetPromise([document.getElementById(h)]).catch(function(){}); } else setTimeout(go,150); };
+      go();
+    }
+  }
+  window.addEventListener('hashchange',show);
+  var mj=document.getElementById('mj');
+  show();
+
+  function n(id){var v=document.getElementById(id).value;return v===''?NaN:parseFloat(String(v).replace(',','.'));}
+  function f(x,d){if(!isFinite(x))return '–';return x.toLocaleString('nb-NO',{maximumFractionDigits:d===undefined?3:d});}
+  function c1(){
+    var lo=n('c1lo'),hi=n('c1hi'),s0=n('c1s0'),s1=n('c1s1'),v=n('c1v'),i=n('c1i');
+    var mo=hi-lo, so=s1-s0, o=document.getElementById('c1o');
+    var txt='Måleomfang = '+f(mo)+' · Signalomfang = '+f(so)+' · Forsterkning = '+f(so/mo,4)+'<br>';
+    if(isFinite(i)){ var m=(i-s0)*mo/so+lo; txt+='Signal '+f(i)+' → målt verdi = <b>'+f(m)+'</b> <span>('+f((i-s0)/so*100,1)+' %)</span>'; }
+    else { var out=so/mo*(v-lo)+s0; txt+='Målt verdi '+f(v)+' → utgangssignal = <b>'+f(out)+'</b> <span>('+f((v-lo)/mo*100,1)+' %)</span>'; }
+    o.innerHTML=txt;
+  }
+  function c2(){
+    var pa=n('c2v')*parseFloat(document.getElementById('c2u').value);
+    document.getElementById('c2o').innerHTML=f(pa,1)+' Pa · '+f(pa/1000,3)+' kPa · '+f(pa/1e5,5)+' bar · '+f(pa/6894.76,3)+' psi · '+f(pa/101325,4)+' atm · '+f(pa/9806.65,3)+' mVS';
+  }
+  function c3(){
+    var r=n('c3r'),h=n('c3h'),p=n('c3p'),o=document.getElementById('c3o');
+    if(isFinite(p)) o.innerHTML='h = p/(ρg) = <b>'+f(p*1000/(r*9.81),3)+' m</b>';
+    else { var pp=r*9.81*h; o.innerHTML='p = ρgh = <b>'+f(pp,0)+' Pa</b> = '+f(pp/1000,2)+' kPa = '+f(pp/1e5,4)+' bar'; }
+  }
+  function c4(){
+    var d=n('c4d')/1000,v=n('c4v'),r=n('c4r'),mu=n('c4m'),V=n('c4V');
+    var A=Math.PI*d*d/4,q=A*v,Re=r*v*d/mu,t=V/q;
+    document.getElementById('c4o').innerHTML='A = '+f(A,6)+' m² · q̇ = <b>'+f(q,5)+' m³/s</b> = '+f(q*3600,2)+' m³/h · ṁ = '+f(q*r,3)+' kg/s<br>Re = '+f(Re,0)+' <span>('+(Re<2000?'laminær':Re>4000?'turbulent':'overgang')+')</span> · Fylletid for V: '+f(t,0)+' s = '+Math.floor(t/60)+' min '+Math.round(t%60)+' s';
+  }
+  function c5(){
+    var t=n('c5t'),R=n('c5r'),R0=n('c5r0'),a=0.00385,o=document.getElementById('c5o');
+    if(isFinite(R)){ var tt=(R/R0-1)/a; o.innerHTML='t = <b>'+f(tt,2)+' °C</b> = '+f(tt+273.15,2)+' K'; }
+    else o.innerHTML='R = <b>'+f(R0*(1+a*t),3)+' Ω</b> · '+f(t)+' °C = '+f(t+273.15,2)+' K = '+f(1.8*t+32,1)+' °F';
+  }
+  function c6(){
+    var a=document.getElementById('c6e').value.replace(/,/g,'.').split(/[\s;]+/).map(parseFloat).filter(isFinite);
+    var s=Math.sqrt(a.reduce(function(x,y){return x+y*y;},0)), lin=a.reduce(function(x,y){return x+Math.abs(y);},0);
+    document.getElementById('c6o').innerHTML='e<sub>tot</sub> = <b>±'+f(s,4)+' %</b> <span>(rett sum ville gitt '+f(lin,4)+' %)</span>';
+  }
+  [['c1',c1],['c2',c2],['c3',c3],['c4',c4],['c5',c5],['c6',c6]].forEach(function(p){
+    document.querySelectorAll('[id^="'+p[0]+'"]').forEach(function(el){ if(el.tagName==='INPUT'||el.tagName==='SELECT') el.addEventListener('input',p[1]); });
+    p[1]();
+  });
+})();
+</script>
+</body>
+</html>

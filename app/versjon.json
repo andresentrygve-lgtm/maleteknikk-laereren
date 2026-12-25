@@ -1,0 +1,12 @@
+{
+  "versjon": "1.1.0",
+  "dato": "2026-12-25",
+  "repo": "andresentrygve-lgtm/maleteknikk-laereren",
+  "branch": "main",
+  "nytt": [
+    "Skisser fra A4-arkene: egen side, og i notater, kort, løsninger og lærerens svar",
+    "Nytt ark: signaler, HART og OSI (9 skisser)",
+    "Skriv inn navnet ditt – læreren bruker det",
+    "Varsel når det finnes en ny versjon, og oppdater.bat for å oppdatere"
+  ]
+}

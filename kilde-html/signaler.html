@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><title>Signaler, HART og OSI – 1 A4</title>
+<style>
+@page{size:A4 landscape;margin:6mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DejaVu Sans Condensed","DejaVu Sans",sans-serif;font-size:7.35pt;line-height:1.27;color:#1c2230}
+h1{font-size:11pt;margin:0 0 1.2mm;display:flex;justify-content:space-between;align-items:baseline}
+h1 span{font-size:6.8pt;font-weight:normal;color:#555}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:1.6mm;height:189mm}
+.c{border:0.3mm solid #9aa;border-radius:1.5mm;padding:1.3mm 1.6mm;display:grid;grid-template-columns:35mm 1fr;grid-template-rows:auto 1fr;column-gap:1.8mm;overflow:hidden}
+.c h2{grid-column:1/3;font-size:9pt;margin:0 0 1mm;color:#0e6f68}
+.c svg{width:35mm;height:auto;align-self:start}
+.c p{margin:0 0 0.55mm}
+b.k{color:#0e6f68}
+.pl{color:#2c6e2f}.mi{color:#a3271f}
+svg text{font-family:"DejaVu Sans Condensed",sans-serif}
+</style></head><body><h1>Signaler, HART og OSI (selvstudium kap. 5–6) <span>V = virkemåte · M = slik virker det · K = komponenter · + fordeler · − ulemper · kilder: Selvstudie, studieheftet, formelarket</span></h1><div class="grid">
+
+<div class="c"><h2>1. OSI-modellen (s. 155)</h2>
+<svg viewBox="0 0 200 200">
+<g font-size="12">
+<rect x="30" y="8" width="140" height="22" rx="3" fill="#e3f1ef" stroke="#0e6f68" stroke-width="1.6"/><text x="44" y="23" font-weight="bold" fill="#0e6f68">7</text><text x="60" y="23">Applikasjon</text>
+<rect x="30" y="34" width="140" height="22" rx="3" fill="#e3f1ef" stroke="#0e6f68" stroke-width="1.6"/><text x="44" y="49" font-weight="bold" fill="#0e6f68">6</text><text x="60" y="49">Presentasjon</text>
+<rect x="30" y="60" width="140" height="22" rx="3" fill="#e3f1ef" stroke="#0e6f68" stroke-width="1.6"/><text x="44" y="75" font-weight="bold" fill="#0e6f68">5</text><text x="60" y="75">Sesjon</text>
+<rect x="30" y="86" width="140" height="22" rx="3" fill="#e3f1ef" stroke="#0e6f68" stroke-width="1.6"/><text x="44" y="101" font-weight="bold" fill="#0e6f68">4</text><text x="60" y="101">Transport</text>
+<rect x="30" y="112" width="140" height="22" rx="3" fill="#fbeedd" stroke="#a8520a" stroke-width="1.6"/><text x="44" y="127" font-weight="bold" fill="#a8520a">3</text><text x="60" y="127">Nettverk</text>
+<rect x="30" y="138" width="140" height="22" rx="3" fill="#fbeedd" stroke="#a8520a" stroke-width="1.6"/><text x="44" y="153" font-weight="bold" fill="#a8520a">2</text><text x="60" y="153">Datalink</text>
+<rect x="30" y="164" width="140" height="22" rx="3" fill="#cfe6f5" stroke="#3c7fb5" stroke-width="1.6"/><text x="44" y="179" font-weight="bold" fill="#3c7fb5">1</text><text x="60" y="179">Fysisk</text>
+</g>
+<path d="M182 180V14" stroke="#333" stroke-width="2"/><path d="M182 10l-5 9h10z" fill="#333"/>
+<text x="191" y="100" font-size="11" transform="rotate(-90 191 100)" text-anchor="middle">nederst → øverst</text>
+</svg>
+<div><p><b class="k">V:</b> En modell som deler datakommunikasjon i <b>7 lag</b>.</p>
+<p><b class="k">Lagene:</b> 1 fysisk · 2 datalink · 3 nettverk · 4 transport · 5 sesjon · 6 presentasjon · 7 applikasjon.</p>
+<p><b class="k">Husk:</b> 1 = fysisk står nederst, 7 = applikasjon står øverst.</p>
+<p class="mi">Notatene dine har bare navnene på lagene. Les s. 155 i boka for hva hvert lag gjør.</p></div></div>
+
+<div class="c"><h2>2. Signalmodulering (s. 158)</h2>
+<svg viewBox="0 0 200 200">
+<line x1="20" y1="170" x2="195" y2="170" stroke="#333" stroke-width="2"/><line x1="20" y1="170" x2="20" y2="20" stroke="#333" stroke-width="2"/>
+<text x="16" y="16" font-size="11">mA</text><text x="190" y="186" font-size="11" text-anchor="end">tid</text>
+<line x1="20" y1="100" x2="195" y2="100" stroke="#0e6f68" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M20 100 q8 -22 16 0 t16 0 t16 0 t16 0" stroke="#a8520a" stroke-width="3" fill="none"/>
+<path d="M84 100 q4.5 -22 9 0 t9 0 t9 0 t9 0 t9 0 t9 0 t9 0" stroke="#d9622b" stroke-width="3" fill="none"/>
+<path d="M147 100 q8 -22 16 0 t16 0 t16 0" stroke="#a8520a" stroke-width="3" fill="none"/>
+<g font-size="12" font-weight="bold" text-anchor="middle"><text x="52" y="62" fill="#a8520a">1</text><text x="116" y="62" fill="#d9622b">0</text><text x="171" y="62" fill="#a8520a">1</text></g>
+<text x="52" y="140" font-size="11" text-anchor="middle">1200 Hz</text><text x="116" y="140" font-size="11" text-anchor="middle">2200 Hz</text>
+<text x="108" y="160" font-size="11" text-anchor="middle" fill="#0e6f68">analog verdi, f.eks. 12 mA</text>
+</svg>
+<div><p><b class="k">V:</b> Et analogt signal legges <b>oppå</b> (overlagres) 4–20 mA-signalet for å lage et digitalt signal.</p>
+<p><b class="k">M:</b> Frekvensen hopper mellom to verdier: <b>1200 Hz = 1</b> og <b>2200 Hz = 0</b>.</p>
+<p><b class="k">Brukes i:</b> HART.</p>
+<p class="pl">+ Det analoge 4–20 mA-signalet påvirkes ikke. Analog måling og digital data går på de samme to lederne.</p></div></div>
+
+<div class="c"><h2>3. HART-protokoll (s. 163)</h2>
+<svg viewBox="0 0 200 200">
+<rect x="10" y="60" width="52" height="60" rx="6" fill="#fbeedd" stroke="#d9622b" stroke-width="2.5"/><text x="36" y="88" font-size="13" font-weight="bold" text-anchor="middle">PT</text><text x="36" y="104" font-size="10" text-anchor="middle">smart</text>
+<rect x="140" y="55" width="52" height="70" rx="4" fill="#e7e5df" stroke="#333" stroke-width="2"/><text x="166" y="88" font-size="12" font-weight="bold" text-anchor="middle">PLS</text><text x="166" y="104" font-size="10" text-anchor="middle">AI-kort</text>
+<path d="M62 75H140M62 105H140" stroke="#333" stroke-width="2.5"/>
+<text x="101" y="50" font-size="11" text-anchor="middle" fill="#0e6f68">4–20 mA + HART</text>
+<circle cx="88" cy="75" r="3.5" fill="#333"/><circle cx="112" cy="105" r="3.5" fill="#333"/>
+<path d="M88 75V150M112 105V150" stroke="#0e6f68" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="56" y="150" width="88" height="42" rx="6" fill="#e3f1ef" stroke="#0e6f68" stroke-width="2"/><text x="100" y="168" font-size="11" font-weight="bold" text-anchor="middle">HART-</text><text x="100" y="182" font-size="11" font-weight="bold" text-anchor="middle">kommunikator</text>
+<text x="100" y="30" font-size="11" text-anchor="middle">to ledere, analogt + digitalt</text>
+</svg>
+<div><p><b class="k">Navn:</b> Highway Addressable Remote Transducer. Utviklet av Rosemount i midten av 80-tallet.</p>
+<p><b class="k">V:</b> Et analogt/digitalt system: et digitalt signal legges oppå 4–20 mA (signalmodulering).</p>
+<p><b class="k">K:</b> Smart (programmerbar) transmitter, 4–20 mA-sløyfe, HART-kommunikator.</p>
+<p class="pl">+ Du kan lese av og stille inn instrumentet uten å bryte 4–20 mA-signalet. Et av de vanligste bussystemene.</p></div></div>
+
+<div class="c"><h2>4. Standardsignaler (fig. 6.23, s. 189)</h2>
+<svg viewBox="0 0 200 200">
+<g font-size="11">
+<text x="8" y="30" font-weight="bold">4–20 mA</text><rect x="74" y="20" width="24" height="14" fill="#fde2e0" stroke="#a3271f"/><rect x="98" y="20" width="96" height="14" fill="#0e6f68"/><text x="146" y="31" fill="#fff" text-anchor="middle" font-size="10">strøm</text>
+<text x="8" y="68" font-weight="bold">0,2–1 bar</text><rect x="74" y="58" width="24" height="14" fill="#fde2e0" stroke="#a3271f"/><rect x="98" y="58" width="96" height="14" fill="#3c7fb5"/><text x="146" y="69" fill="#fff" text-anchor="middle" font-size="10">pneumatisk</text>
+<text x="8" y="106">1–5 V</text><rect x="74" y="96" width="24" height="14" fill="#fde2e0" stroke="#a3271f"/><rect x="98" y="96" width="96" height="14" fill="#a8520a"/><text x="146" y="107" fill="#fff" text-anchor="middle" font-size="10">spenning</text>
+<text x="8" y="144">1–10 V</text><rect x="74" y="134" width="12" height="14" fill="#fde2e0" stroke="#a3271f"/><rect x="86" y="134" width="108" height="14" fill="#a8520a"/><text x="140" y="145" fill="#fff" text-anchor="middle" font-size="10">spenning</text>
+</g>
+<line x1="74" y1="160" x2="194" y2="160" stroke="#333" stroke-width="1.5"/>
+<text x="86" y="176" font-size="10" text-anchor="middle" fill="#a3271f">under 0 %</text><text x="146" y="176" font-size="10" text-anchor="middle">0 → 100 %</text>
+<text x="100" y="194" font-size="10" text-anchor="middle" fill="#a3271f">signalet starter ikke på 0</text>
+</svg>
+<div><p><b class="k">Vanligst i moderne anlegg:</b> strømsignalet <b>4–20 mA</b> og det pneumatiske <b>0,2–1 bar</b>.</p>
+<p><b class="k">Også brukt:</b> 1–5 V og 1–10 V (studieheftet skriver 0(2)–10 V).</p>
+<p><b class="k">Andre signaler</b> i tabellen finnes i gamle anlegg som ikke er oppdatert.</p>
+<p><b class="k">Signalomfang:</b> 4–20 mA → 16 mA. 0,2–1 bar → 0,8 bar.</p></div></div>
+
+<div class="c"><h2>5. «Levende null»</h2>
+<svg viewBox="0 0 200 200">
+<line x1="34" y1="170" x2="192" y2="170" stroke="#333" stroke-width="2"/><line x1="34" y1="170" x2="34" y2="14" stroke="#333" stroke-width="2"/>
+<text x="30" y="12" font-size="11" text-anchor="end">mA</text><text x="112" y="198" font-size="11" text-anchor="middle">måling</text>
+<rect x="35" y="145" width="156" height="24" fill="#fde2e0"/><text x="112" y="161" font-size="11" text-anchor="middle" fill="#a3271f">0–4 mA = FEIL</text>
+<line x1="34" y1="140" x2="190" y2="30" stroke="#0e6f68" stroke-width="3"/>
+<g font-size="11" text-anchor="end"><text x="30" y="144">4</text><text x="30" y="34">20</text><text x="30" y="174">0</text></g>
+<line x1="34" y1="140" x2="190" y2="140" stroke="#999" stroke-dasharray="3 3"/><line x1="34" y1="30" x2="190" y2="30" stroke="#999" stroke-dasharray="3 3"/>
+<text x="40" y="186" font-size="11">0 %</text><text x="185" y="186" font-size="11" text-anchor="end">100 %</text>
+<path d="M96 100l12 0" stroke="#a3271f" stroke-width="2"/><text x="112" y="104" font-size="10" fill="#a3271f">kabelbrudd → 0 mA</text>
+</svg>
+<div><p><b class="k">V:</b> 0 % måling gir 4 mA (eller 0,2 bar), ikke 0.</p>
+<p><b class="k">M:</b> Faller signalet til 0 mA, vet systemet at det er <b>brudd på kabelen</b> (eller luftrøret) eller feil i instrumentet.</p>
+<p class="pl">+ Feil skilles fra «0 % måling». 2-leder-transmittere kan hente strømforsyningen fra sløyfen.</p>
+<p><b class="k">Prøvespørsmål:</b> «Hvorfor starter signalet på 4 mA?»</p></div></div>
+
+<div class="c"><h2>6. Last i 4–20 mA-sløyfen</h2>
+<svg viewBox="0 0 200 200">
+<rect x="14" y="70" width="44" height="60" rx="4" fill="#e7e5df" stroke="#333" stroke-width="2"/><text x="36" y="96" font-size="12" font-weight="bold" text-anchor="middle">24 V</text><text x="36" y="112" font-size="10" text-anchor="middle">forsyning</text>
+<rect x="142" y="70" width="48" height="60" rx="6" fill="#fbeedd" stroke="#d9622b" stroke-width="2.5"/><text x="166" y="96" font-size="12" font-weight="bold" text-anchor="middle">PT</text><text x="166" y="112" font-size="10" text-anchor="middle">min 10,5 V</text>
+<path d="M58 80H100M120 80H142M58 120H142" stroke="#333" stroke-width="2.5"/>
+<rect x="100" y="70" width="20" height="20" fill="#e3f1ef" stroke="#0e6f68" stroke-width="2"/><text x="110" y="62" font-size="11" text-anchor="middle" fill="#0e6f68">R last</text>
+<path d="M78 134l14 0" stroke="#a8520a" stroke-width="2"/><path d="M92 134l-6 -4v8z" fill="#a8520a"/><text x="100" y="152" font-size="11" text-anchor="middle" fill="#a8520a">I = 4–20 mA</text>
+<text x="100" y="30" font-size="11" text-anchor="middle">ledninger + inngangskort + barrierer</text>
+<text x="100" y="186" font-size="13" font-weight="bold" text-anchor="middle">R maks = (U − U min) / I maks</text>
+</svg>
+<div><p><b class="k">V:</b> Transmitteren trenger en minstespenning. Resten av forsyningsspenningen kan brukes i lasten.</p>
+<p><b class="k">M:</b> R<sub>maks</sub> = (U<sub>forsyning</sub> − U<sub>min</sub>) / I<sub>maks</sub></p>
+<p><b class="k">Eksempel:</b> 24 V, minst 10,5 V, 20 mA → (24 − 10,5)/0,020 = <b>675 Ω</b>.</p>
+<p><b class="k">K:</b> Summen av ledninger, inngangskort og barrierer må være under R maks.</p>
+<p class="mi">− For stor last → transmitteren klarer ikke 20 mA.</p></div></div>
+
+<div class="c"><h2>7. Fra lokal avlesning til HART</h2>
+<svg viewBox="0 0 200 200">
+<line x1="30" y1="14" x2="30" y2="190" stroke="#0e6f68" stroke-width="3"/>
+<g font-size="11">
+<circle cx="30" cy="22" r="6" fill="#fff" stroke="#0e6f68" stroke-width="2.5"/><text x="44" y="20" font-weight="bold">Lokal avlesning</text><text x="44" y="33">operatøren leser av</text>
+<circle cx="30" cy="62" r="6" fill="#0e6f68"/><text x="44" y="60" font-weight="bold">1946 «automasjon»</text><text x="44" y="73">Ford, bilindustrien i USA</text>
+<circle cx="30" cy="102" r="6" fill="#0e6f68"/><text x="44" y="100" font-weight="bold">Releestyring</text><text x="44" y="113">instrument koblet rett til releene</text>
+<circle cx="30" cy="142" r="6" fill="#0e6f68"/><text x="44" y="140" font-weight="bold">1968 første PLS</text><text x="44" y="153">Modicon 084, Dick Morley, GM</text>
+<circle cx="30" cy="182" r="7" fill="#d9622b"/><text x="44" y="180" font-weight="bold" fill="#a8520a">Midten av 80-tallet: HART</text><text x="44" y="193">Rosemount</text>
+</g>
+</svg>
+<div><p><b class="k">To grupper instrumenter:</b> bare for lokal avlesning, eller <b>smarte</b> instrumenter som kommuniserer direkte med reguleringssystemet.</p>
+<p><b class="k">Automasjon:</b> prosessen går av seg selv uten at et menneske griper inn. Det krever instrumenter som selv sender målesignalet til regulatoren.</p>
+<p><b class="k">Før PLS:</b> releer regulerte og styrte maskinene.</p></div></div>
+
+<div class="c"><h2>8. Forrigling</h2>
+<svg viewBox="0 0 200 200">
+<path d="M40 40V170H140V40" fill="none" stroke="#333" stroke-width="3"/><rect x="41.5" y="80" width="97" height="88.5" fill="#cfe6f5"/><line x1="41" y1="80" x2="139" y2="80" stroke="#3c7fb5" stroke-width="2"/>
+<path d="M10 28H70V40" stroke="#333" stroke-width="3" fill="none"/><path d="M22 20l10 8-10 8zM42 20l-10 8 10 8z" fill="#fbeedd" stroke="#d9622b" stroke-width="2"/><text x="32" y="14" font-size="10" text-anchor="middle">innløp</text>
+<rect x="140" y="52" width="22" height="16" fill="#fbeedd" stroke="#d9622b" stroke-width="2"/><text x="151" y="64" font-size="9" font-weight="bold" text-anchor="middle">LSH</text>
+<rect x="140" y="142" width="22" height="16" fill="#fbeedd" stroke="#d9622b" stroke-width="2"/><text x="151" y="154" font-size="9" font-weight="bold" text-anchor="middle">LSL</text>
+<path d="M90 170V185H150" stroke="#333" stroke-width="3" fill="none"/><circle cx="162" cy="185" r="11" fill="#e3f1ef" stroke="#0e6f68" stroke-width="2"/><text x="162" y="189" font-size="10" font-weight="bold" text-anchor="middle">P</text>
+<path d="M162 60H190V18H40" stroke="#a3271f" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/><text x="120" y="13" font-size="10" fill="#a3271f" text-anchor="middle">stenger innløpet</text>
+<path d="M162 150H190V174" stroke="#a3271f" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/><text x="194" y="120" font-size="10" fill="#a3271f" text-anchor="middle" transform="rotate(-90 194 120)">stopper pumpa</text>
+</svg>
+<div><p><b class="k">V:</b> En betingelse i styringen som <b>hindrer eller stopper</b> en handling når det ikke er trygt, uansett hva operatøren gjør.</p>
+<p><b class="k">Eksempler:</b> LSH stenger innløpet (overfyllingsvern). LSL stopper pumpa (tørrkjøringsvern). Elektrokjelen får ikke varme uten vann, eller ved for høyt trykk.</p>
+<p><b class="k">Feilsikker:</b> NC-kontakt, slik at brudd gir stopp (trygg tilstand).</p>
+<p><b class="k">Tilbakestilles</b> normalt manuelt (kvittering) når årsaken er borte.</p></div></div>
+
+<div class="c"><h2>9. Pressostater i 2 av 3-system (2oo3)</h2>
+<svg viewBox="0 0 200 200">
+<path d="M10 30H60" stroke="#333" stroke-width="6"/><text x="10" y="18" font-size="10">prosess</text>
+<g stroke="#333" stroke-width="2.5"><path d="M24 33V62M40 33V102M56 33V142"/></g>
+<rect x="10" y="62" width="28" height="22" rx="3" fill="#fbeedd" stroke="#d9622b" stroke-width="2"/><text x="24" y="77" font-size="10" font-weight="bold" text-anchor="middle">PS1</text>
+<rect x="26" y="102" width="28" height="22" rx="3" fill="#fbeedd" stroke="#d9622b" stroke-width="2"/><text x="40" y="117" font-size="10" font-weight="bold" text-anchor="middle">PS2</text>
+<rect x="42" y="142" width="28" height="22" rx="3" fill="#fbeedd" stroke="#d9622b" stroke-width="2"/><text x="56" y="157" font-size="10" font-weight="bold" text-anchor="middle">PS3</text>
+<path d="M38 73H100M54 113H100M70 153H100" stroke="#0e6f68" stroke-width="2"/>
+<rect x="100" y="60" width="50" height="106" rx="6" fill="#e3f1ef" stroke="#0e6f68" stroke-width="2.5"/><text x="125" y="108" font-size="16" font-weight="bold" text-anchor="middle" fill="#0e6f68">2</text><text x="125" y="124" font-size="11" text-anchor="middle">av 3</text>
+<path d="M150 113H172" stroke="#a3271f" stroke-width="2.5"/><path d="M172 106l10 7-10 7z" fill="#a3271f"/><text x="178" y="140" font-size="11" font-weight="bold" fill="#a3271f" text-anchor="middle">STOPP</text>
+</svg>
+<div><p><b class="k">V:</b> Tre givere (pressostater) måler det samme. Minst <b>to</b> må gi signal før anlegget stopper.</p>
+<p><b class="k">Pressostat:</b> en trykkbryter som gir av/på-signal ved et innstilt trykk.</p>
+<p class="pl">+ Sikkert: én feil giver stopper ikke alene, og én giver som svikter hindrer ikke stopp. Færre falske stopp.</p></div></div>
+
+</div></body></html>

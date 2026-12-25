@@ -1,6 +1,6 @@
 {
   "name": "maleteknikk-laereren",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Personlig lærer-app i Instrumentering og måleteknikk",
   "main": "server/index.js",
   "scripts": {

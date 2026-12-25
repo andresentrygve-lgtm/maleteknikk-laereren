@@ -57,7 +57,9 @@ const wrap = (fn) => async (req, res) => {
 };
 function apiErrorText(e) {
   const s = e?.status;
-  if (s === 401) return "API-nøkkelen ble avvist. Sjekk ANTHROPIC_API_KEY i .env.";
+  if (s === 401) return keyLooksWrong()
+    ? "API-nøkkelen i .env er ikke en Anthropic-nøkkel (den skal starte med sk-ant-). Lag en på platform.claude.com → API Keys."
+    : "API-nøkkelen ble avvist. Sjekk ANTHROPIC_API_KEY i .env, eller lag en ny på platform.claude.com → API Keys.";
   if (s === 429) return "For mange forespørsler akkurat nå. Vent litt og prøv igjen.";
   if (s === 529 || s === 503) return "Claude er overbelastet akkurat nå. Prøv igjen om litt.";
   if (s === 400 && /credit|billing/i.test(e.message)) return "Kontoen mangler kreditt. Fyll på i Console.";
@@ -90,6 +92,12 @@ app.post("/api/settings", (req, res) => {
   save();
   res.json(db.settings);
 });
+
+// Anthropic-nøkler starter med sk-ant- (fanger opp nøkler fra andre tjenester)
+function keyLooksWrong() {
+  const k = (process.env.ANTHROPIC_API_KEY || "").trim();
+  return k !== "" && !k.startsWith("sk-ant-");
+}
 
 // ---------- oppgaver ----------
 function findTask(id) {
@@ -341,6 +349,7 @@ app.listen(PORT, "0.0.0.0", () => {
   console.log(`\n  Versjon: ${localVersion().versjon}`);
   console.log(`  Modell: ${process.env.CLAUDE_MODEL || "claude-sonnet-5-6"}${claude.isMock() ? "  (DEMO-MODUS – ingen API-nøkkel i .env)" : ""}`);
   console.log(`  Kunnskapsbase: ${kb.files.length} notater (ca. ${Math.round(kb.text.length / 3.3 / 1000)}k tokens)`);
+  if (keyLooksWrong()) console.log("\n  ADVARSEL: ANTHROPIC_API_KEY i .env ser ikke ut som en Anthropic-nøkkel.\n  Den skal starte med sk-ant-. Lag en på https://platform.claude.com → API Keys.");
   if (PASSWORD) console.log("  Passord er på (APP_PASSWORD).");
   console.log("\n  Stopp med Ctrl+C.\n");
 });

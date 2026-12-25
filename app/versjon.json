@@ -1,9 +1,10 @@
 {
-  "versjon": "1.1.0",
+  "versjon": "1.1.1",
   "dato": "2026-12-25",
   "repo": "andresentrygve-lgtm/maleteknikk-laereren",
   "branch": "main",
   "nytt": [
+    "Tydelig beskjed hvis API-nøkkelen i .env ikke er en Anthropic-nøkkel (skal starte med sk-ant-)",
     "Skisser fra A4-arkene: egen side, og i notater, kort, løsninger og lærerens svar",
     "Nytt ark: signaler, HART og OSI (9 skisser)",
     "Skriv inn navnet ditt – læreren bruker det",
